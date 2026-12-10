@@ -28,7 +28,7 @@ You're being asked to make this knowledge bundle available so the user can ask q
 
 ### 1. What this is
 
-This repo is an [Open Knowledge Format (OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog) bundle - a folder of markdown files, each with a small YAML frontmatter block, navigated via `index.md`. You read it **directly**: no database, no embeddings, no API, no special tooling.
+This repo is an [Open Knowledge Format (OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog) bundle - a folder of markdown files, each with a small YAML frontmatter block, navigated via `wiki/index.md`. You read it **directly**: no database, no embeddings, no API, no special tooling.
 
 ### 2. Set it up
 
