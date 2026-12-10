@@ -36,7 +36,7 @@ Clone the repo into the current working directory:
 
 ```bash
 git clone https://github.com/au-research/PIDs-MCDS-guide
-cd MCDS-ARDC-PIDs-OKF
+cd PIDs-MCDS-guide
 ```
 
 ### 3. How to answer the user's questions
