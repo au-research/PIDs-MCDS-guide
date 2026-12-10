@@ -2,7 +2,7 @@
 SPDX-License-Identifier: CC0-1.0
 rights: https://creativecommons.org/publicdomain/zero/1.0/
 ---
-Copyright © 2026 Lyle Winton.
+Copyright © 2026 Australian Research Data Commons, Lyle Winton.
 
 Licence: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 
