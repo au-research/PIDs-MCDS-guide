@@ -1,0 +1,1063 @@
+ ▐▛███▛█   Claude Code v2.1.340
+▝▜██████▀  Sonnet 5.5 · Claude Enterprise
+ ▝▝   ▝▝   /…/Projects/MCDS-ARDC-PIDs-OKF
+
+
+∷ Your organization may apply global configuration to Claude Code. These
+  settings are centrally managed by your IT administrator.
+
+❯ Ingest the new source file "Guide for MCDS and the Australian PID             
+  Strategy.md" in the raw/ folder. Be sure to discuss with me all takeaways and 
+  anything confusing, before discussing your plan to create and update concept  
+  pages. (There's a PDF document of the same name in raw/, don't ingest that    
+  as it has the same content, but include an additional link to the PDF in the  
+  summary note.)                                                                
+
+● I'll start by reading the source and the current wiki index.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+● I've read the source and the wiki index. The wiki currently has raid.md,
+  ror.md, doi.md and igsn.md as stubs, and orcid.md was built only from the 2024
+  Strategy.
+
+  Key takeaways
+
+  1. Purpose. The guide (MCDSv2.1.1 / Guide v0.1, 13 Nov 2026) shows how the 5
+     priority PIDs from the National PID Strategy (ORCID, ROR, DOI, RAiD, IGSN)
+     map onto MCDS schema objects. IGSN is explicitly not referenced in MCDS
+     yet.
+  2. A PID is an object, not a string. ORCID, RAiD and DOI use entityUniqueID,
+     and ROR uses organisationUniqueID. DOIs are wrapped in a researchIdentifier
+     as of v2.1.1. Each object type holds its IDs in an array property, for
+     example personUniqueIDs and projectUniqueIDs.
+  3. Mapping.
+     - ORCID goes on person, student, graduate and staff.
+     - ROR goes on organisation.
+     - DOI goes on researchAward, researchOutput and researchResource.
+     - RAiD goes on researchProject.
+     - researchApplication, researchData, researchOutcome and researchImpact
+       have no direct PID. They link to objects that do.
+  4. Rich linking rule. A record stores only the PID that directly represents
+     it. Associated PIDs live in the linked MCDS records and are reached through
+     internal IDs. The worked example covers RAiD, DOI and ORCID, with RAiD
+     relatedObject and contributor holding DOIs and ORCIDs.
+  5. Interoperability values. systemID must be "ORCID", "RAiD" or "DOI".
+     entityID should use the URI prefix. isExternalID is true.
+     organisationUniqueIDType is "Global Research Registry". For ROR,
+     organisationUniqueIDType must be "ROR".
+  6. Implementation advice. Capture verified ORCIDs only, never typed in by
+     hand. Capture the PID first and use its metadata to populate local records.
+     Write verified data back to ORCID. Check for an existing RAiD before
+     minting one. Mint DataCite DOIs for instruments and services.
+  7. Linking direction. Projects link to awards as the primary link. Outputs and
+     resources link back via the project.
+  8. Funder requirements. The guide quotes ARC (ORCIDs for grants opening after
+     1 July 2026, ROR for administering organisations, RAiD encouraged, grant
+     DOI and ARC ROR on outputs) and NHMRC/MRFF (ORCID for CIAs, DOIs in final
+     reports). Some NHMRC items are marked "(Future)".
+  9. Scoped-property clarification. A ROR, DataCite or Crossref value used to
+     scope a property's format does not identify that object's own PID. The
+     National Strategy does not require it.
+  10. Appendix. DOI.org is the top-level authority over registration agencies
+      such as DataCite and Crossref. RAiD and IGSN build on DOI. ORCID and ROR
+      are independent registries. A DOI prefix is ultimately meaningless after
+      transfer.
+
+  Things I found confusing or inconsistent
+
+  1. Required vs optional RAiD. The intro says a 1-to-1 PID association "is
+     required", and the table marks RAiD for researchProject. The text says
+     projectUniqueIDs "may contain" a RAiD. Other objects use "must", "should"
+     and "consider".
+  2. participantPartyIDs[] in researchProject. It is described as linking to
+     people (ORCID) and, one bullet later, to collaborating organisations (ROR).
+     It is unclear whether one property holds both.
+  3. Duplicate "DOIs" bullet. The intro lists DOIs twice (outputs, then awards
+     and instruments) with no explanation of the split.
+  4. DOI example metadata. The Crossref journal-article DOI example has
+     researchIdentifierType.organisationName set to "DataCite". This is probably
+     the vocabulary maintainer (per the scoped-property section) rather than
+     the DOI agency, but it reads oddly.
+  5. Odd JSONPaths in the clarification section. It cites
+     @.identifier.organisationID and @.identifier.organisationUniqueID, which
+     don't quite match the structures shown elsewhere.
+  6. Strength of "may capture the project RAiD". researchOutput, researchData,
+     researchOutcome and researchImpact all say "may", but researchOutcome and
+     researchImpact say projectID "must" link to a project.
+  7. Verification gaps. I can't verify the guide's DOIs and quotes (e.g.
+     10.83116/…, the Zenodo records, the ARC ROR 05mmh0f86) from the source
+     alone. The research-sample.json file it references isn't in raw/. There are
+     small typos (e.g. "these one of", "the an"). I would copy the source
+     verbatim and flag these.
+
+  Questions before I plan the pages
+
+● Answered Claude's questions:
+  ⎿  · What should the summary page's `resource` URL be? The source has no 
+     public URL of its own. → Relative raw/ .md link
+     · How should I record the inconsistencies I listed (e.g. RAiD required vs 
+     'may', participantPartyIDs holding people and organisations)? → Ignore 1, 2
+     and 6. For 3, 4, 5 I've updated the source to clarify. For the 
+     verification gaps, research-sample.json cannot be included in raw/ as 
+     people are required to download the MCDS standard, and don't worry about 
+     verifying or downloading or ingesting the Zenodo references (just include 
+     as important references where relevant).
+
+● Thanks. You've updated the source for items 3, 4 and 5, so I'll re-read it
+  before I plan.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The updates cover items 3, 4 and 5. Before I write the plan, I'll check the
+  existing concept pages and the log format.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Updated plan
+  ⎿  /plan to preview
+
+● Approved Claude's plan
+  ⎿  Plan saved to: ~/.claude/plans/ingest-the-new-source-delegated-nautilus.md 
+     · /plan to edit
+     Plan: Ingest "Guide for MCDS and the Australian PID Strategy"
+
+     Context
+
+     Ingest raw/Guide for MCDS and the Australian PID Strategy.md (MCDSv2.1.1 /
+     Guide v0.1, 13 Nov 2026; re-read after the user's edit on 10 Dec 2026) into
+     the wiki per CLAUDE.md. The PDF of the same name is NOT ingested but is
+     linked from the summary. Decisions from the user:
+     - resource = relative link to the raw .md file.
+     - Ignore the "required vs may" (RAiD), participantPartyIDs (people and
+       organisations) and "may capture project RAiD" ambiguities.
+     - Items 3, 4, 5 are already clarified in the source, so nothing to flag.
+     - Do not verify, download or ingest Zenodo and other external references.
+       Cite them as key references where relevant.
+     - research-sample.json is not in raw/ (users must download the MCDS
+       standard). Reference it by name only.
+     - Style: Australian English, no em dashes, active voice. Do not read
+       README.md. Never modify raw/.
+
+     New pages (wiki/)
+
+     1. guide-for-mcds-and-the-australian-pid-strategy.md (summary page, per
+        template)
+        - resource: ../raw/Guide%20for%20MCDS%20and%20the%20Australian%20PID%20S
+          trategy.md. Also link the PDF in Sources and the body, URL-encoded.
+        - Headlines, Things (people/places/numbers/concepts), numbered
+          Citations, and the full source text copied under ## Content.
+        - Note that the source states "Copyright 2026 ARDC, Lyle Winton" and
+          CC0.
+     2. mcds-mortarcaps-higher-learning-data-standard.md (concept, type
+        "standard"): what MCDS is, v2.1.1, InfoCAPS schema explorer, schema
+        files, JSONPath convention.
+     3. mcds-pid-schema-objects.md (concept): the entityUniqueID,
+        organisationUniqueID and researchIdentifier encoding rules, with the
+        exact interoperability values and a JSON example per PID.
+     4. mcds-pid-object-mapping.md (concept): the table of MCDS objects to array
+        properties to PID, plus the per-object recommendations (party types,
+        organisation, researchApplication, researchAward, researchProject,
+        researchOutput, researchResource, researchData, researchOutcome,
+        researchImpact).
+     5. mcds-rich-linking.md (concept): store only the directly representing
+        PID, link by internal IDs, the worked project/RAiD/DOI/ORCID example,
+        and primary link direction (projects to awards; outputs and resources
+        via the project).
+     6. pid-information-system-implementation.md (concept): the three
+        source-of-truth scenarios and implementation advice (verified ORCIDs
+        only, capture PID first and populate metadata, write back to ORCID,
+        check before minting a RAiD, DataCite DOIs for instruments).
+     7. funder-pid-requirements.md (concept): ARC PID Action Plan, ARC Open
+        Access Policy 2026.1, NHMRC/MRFF Open Science Policy and NHMRC PID
+        Action Plan, with quoted requirements by PID. Mark "(Future)" items and
+        the 1 July 2026 ARC date.
+     8. doi-registration-agencies-and-authorities.md (concept): the appendix on
+        DOI.org, DataCite and Crossref, minting and custody, prefix meaning, and
+        ORCID and ROR as independent registries. Includes the scoped-property
+        clarification (ROR/DataCite/Crossref values scope a property's format,
+        not an association).
+
+     Updates to existing pages
+
+     - raid.md, ror.md, doi.md, igsn.md, orcid.md: replace "stub / needs
+       verification" text with sourced content from the guide (descriptions,
+       MCDS encoding, funder requirements). Keep the 2024 Strategy citation.
+       IGSN: not referenced in MCDS; maps onto DataCite DOIs per the appendix.
+       DOI: add the inputs/outputs vs awards/instruments distinction and
+       researchIdentifier wrapping.
+     - persistent-identifier.md, australian-national-pid-strategy-2024.md,
+       national-pid-strategy-roadmap.md and ardc.md: add related-page links and
+       a one-line pointer to the guide where relevant.
+     - Bump timestamp and update description on every edited page, and re-sync
+       the index lines.
+
+     Bookkeeping
+
+     - wiki/index.md: add one line per new page (format * [title](file.md) - 
+       description) and refresh changed descriptions.
+     - wiki/log.md: new ## 2026-12-10 heading at the top, with ingest, create
+       and update lines per CLAUDE.md.
+     - After the work, ask the user to run /export to a date-time named file in
+       conversations/ (I cannot run it myself).
+
+     Verification
+
+     - Every new or changed page has the required front matter and sections,
+       with relative links that resolve (check with grep/ls, including %20
+       links).
+     - Every wiki page has one line in index.md, and no orphan pages (each new
+       page is linked from at least one other).
+     - git status shows only wiki/ changes (and no changes in raw/).
+     - Spell-check for Australian English, and grep for em dashes in new text.
+
+● I'll start by reading the pages I'll update.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Now the summary page. I'll write the header into the scratchpad and append the
+  verbatim source to it.
+
+  Made 1 scratchpad edit +61, ran 1 shell command (ctrl+o to expand)
+
+● Next, the MCDS standard and schema-object concept pages.
+
+● Write(wiki/mcds-mortarcaps-higher-learning-data-standard.md)
+  ⎿  Wrote 49 lines to
+     wiki/mcds-mortarcaps-higher-learning-data-standard.md
+       1 ---
+       2 type: standard
+       3 title: MortarCAPS Higher Learning Data Standard (MCDS)
+       4 description: A data standard for higher learning, defined as JSO
+         N Schema files and explored through the InfoCAPS site, whose res
+         earch administration objects this wiki maps to the Australian pr
+         iority PIDs.
+       5 resource: https://www.mortarcaps.org/the-standard/
+       6 tags: [mcds, mortarcaps, data-standard, json-schema, infocaps, r
+         esearch-administration]
+     … +43 lines (ctrl+o to expand)
+
+● Write(wiki/mcds-pid-schema-objects.md)
+  ⎿  Wrote 135 lines to wiki/mcds-pid-schema-objects.md
+       1 ---
+       2 type: concept
+       3 title: MCDS PID Schema Objects
+       4 description: The three MCDS schema objects (entityUniqueID, orga
+         nisationUniqueID and researchIdentifier) that encode ORCID, RAiD
+         , DOI and ROR identifiers, with the values to set for interopera
+         bility.
+       5 tags: [mcds, pid, schema, entityUniqueID, organisationUniqueID,
+         researchIdentifier, interoperability]
+       6 timestamp: 2026-12-10T18:00:00+11:00
+     … +129 lines (ctrl+o to expand)
+
+❯ but reword things a little, to indicate that the MCDS v2.1.1 package includes 
+  the JSON Schema files and sample files. MortarCAPS member organisations can   
+  download the files from the InfoCAPS site.                                    
+
+● I'll reword that in the MCDS page, and in the summary page where it says the
+  same thing.
+
+● Update(wiki/mcds-mortarcaps-higher-learning-data-standard.md)
+  ⎿  Added 4 lines, removed 3 lines
+      24 
+      25  ## Schema files and tools
+      26 
+      27 -- The schema is distributed as downloadable JSON Schema files. 
+         -The PID guide refers to `common-types.schema.json`, `parties.sc
+         -hema.json` and `researchadmin.schema.json`, and to the referenc
+         -e data file `reference/International/research-identifier-types-
+         -refdata-v1.0.0.json` (source: Guide for MCDS and the Australian
+         - PID Strategy.md).                                             
+      28 -- The InfoCAPS site (https://infocaps.mortarcaps.org/definition
+         -s) hosts a schema explorer with a Relationship Graph and a Sche
+         -ma File Viewer. Users must log in to InfoCAPS first for the exp
+         -lorer links to work (source: Guide for MCDS and the Australian 
+         -PID Strategy.md).                                              
+      29 -- The MCDS v2.1.1 package includes a sample file, `MCDSv2.1.1/s
+         -amples/research-sample.json`, which demonstrates four of the fi
+         -ve priority PIDs across persons, organisations, projects, award
+         -s and outputs. This sample is not held in `raw/`, because peopl
+         -e are expected to download the MCDS standard themselves (source
+         -: Guide for MCDS and the Australian PID Strategy.md; the reason
+         - for its absence was provided by the user during ingest).      
+      27 +- The MCDS v2.1.1 package includes the JSON Schema files and sa
+         +mple files. MortarCAPS member organisations can download the pa
+         +ckage from the InfoCAPS site (https://infocaps.mortarcaps.org/)
+         + (source: Guide for MCDS and the Australian PID Strategy.md; me
+         +mbership detail provided by the user during ingest).           
+      28 +- The PID guide refers to the schema files `common-types.schema
+         +.json`, `parties.schema.json` and `researchadmin.schema.json`, 
+         +and to the reference data file `reference/International/researc
+         +h-identifier-types-refdata-v1.0.0.json` (source: Guide for MCDS
+         + and the Australian PID Strategy.md).                          
+      29 +- The InfoCAPS site also hosts a schema explorer (https://infoc
+         +aps.mortarcaps.org/definitions) with a Relationship Graph and a
+         + Schema File Viewer. Users must log in to InfoCAPS first for th
+         +e explorer links to work (source: Guide for MCDS and the Austra
+         +lian PID Strategy.md).                                         
+      30 +- One sample file in the package, `MCDSv2.1.1/samples/research-
+         +sample.json`, demonstrates four of the five priority PIDs acros
+         +s persons, organisations, projects, awards and outputs. This wi
+         +ki does not hold a copy in `raw/`, because MortarCAPS members d
+         +ownload the package from InfoCAPS (source: Guide for MCDS and t
+         +he Australian PID Strategy.md; reason provided by the user duri
+         +ng ingest).                                                    
+      31 
+      32  ## Conventions used in the guide
+      33 
+
+● Update(wiki/guide-for-mcds-and-the-australian-pid-strategy.md)
+  ⎿  Added 1 line, removed 1 line
+      39  - Numbers: 5 priority PIDs; MCDS version 2.1.1; guide version 0
+          .1; guide date 13 November 2026; ARC ORCID requirement for NCGP
+           grants opening after 1 July 2026; ARC Open Access Policy versi
+          on 2026.1; the ARC ROR is https://ror.org/05mmh0f86.
+      40  - Concepts: entityUniqueID, organisationUniqueID, researchIdent
+          ifier, rich linking, JSONPath query syntax (RFC 9535), minting,
+           custody of a DOI, registration agency, scoped property definit
+          ions, PIDInst, `resourceTypeGeneral`.
+      41  - Schema objects: party, person, student, graduate, staff, orga
+          nisation, researchApplication, researchAward, researchProject,
+          researchOutput, researchResource, researchData, researchOutcome
+          , researchImpact.
+      42 -- Files: `common-types.schema.json`, `parties.schema.json`, `re
+         -searchadmin.schema.json`, `reference/International/research-ide
+         -ntifier-types-refdata-v1.0.0.json`, and the sample `MCDSv2.1.1/
+         -samples/research-sample.json` (not held in `raw/`, because user
+         -s are expected to download the MCDS standard).                 
+      42 +- Files: `common-types.schema.json`, `parties.schema.json`, `re
+         +searchadmin.schema.json`, `reference/International/research-ide
+         +ntifier-types-refdata-v1.0.0.json`, and the sample `MCDSv2.1.1/
+         +samples/research-sample.json`. The MCDS v2.1.1 package includes
+         + the JSON Schema files and sample files, and MortarCAPS member 
+         +organisations can download them from the InfoCAPS site, so no c
+         +opy is held in `raw/`.                                         
+      43 
+      44  ## Citations
+      45 
+
+● Both pages now say that the package includes the schema and sample files, and
+  that MortarCAPS members download it from InfoCAPS. Now the mapping, linking
+  and implementation pages.
+
+● Write(wiki/mcds-pid-object-mapping.md)
+  ⎿  Wrote 72 lines to wiki/mcds-pid-object-mapping.md
+       1 ---
+       2 type: concept
+       3 title: MCDS Object-to-PID Mapping
+       4 description: Which MCDS schema objects and array properties hold
+          each priority PID (ORCID, ROR, DOI, RAiD), and which linked obj
+         ects should carry PIDs for objects with no direct PID.
+       5 tags: [mcds, pid, schema, mapping, orcid, ror, doi, raid, resear
+         ch-administration]
+       6 timestamp: 2026-12-10T18:00:00+11:00
+       7 created: 2026-12-10T18:00:00+11:00
+     … +65 lines (ctrl+o to expand)
+
+● Write(wiki/mcds-rich-linking.md)
+  ⎿  Wrote 62 lines to wiki/mcds-rich-linking.md
+       1 ---
+       2 type: concept
+       3 title: MCDS Rich Linking
+       4 description: The principle that each MCDS record stores only the
+          PID that directly represents it and reaches associated PIDs thr
+         ough links to other MCDS records, with a worked project example.
+       5 tags: [mcds, pid, linking, raid, doi, orcid, metadata]
+       6 timestamp: 2026-12-10T18:00:00+11:00
+       7 created: 2026-12-10T18:00:00+11:00
+       8 aliases: [Rich Linking, PID linking]
+     … +54 lines (ctrl+o to expand)
+
+● Write(wiki/pid-information-system-implementation.md)
+  ⎿  Wrote 75 lines to wiki/pid-information-system-implementation.md
+       1 ---
+       2 type: concept
+       3 title: PID Information System Implementation
+       4 description: Advice from the MCDS guide for institutional inform
+         ation systems on sourcing, capturing, minting and maintaining PI
+         Ds, including the three source-of-truth scenarios.
+       5 tags: [pid, implementation, information-systems, orcid, raid, do
+         i, ror, institutions]
+       6 timestamp: 2026-12-10T18:00:00+11:00
+       7 created: 2026-12-10T18:00:00+11:00
+     … +68 lines (ctrl+o to expand)
+
+● Now the funder requirements and DOI authorities pages.
+● Write(wiki/funder-pid-requirements.md)
+  ⎿  Wrote 63 lines to wiki/funder-pid-requirements.md
+       1 ---
+       2 type: concept
+       3 title: Funder PID Requirements
+       4 description: ARC and NHMRC/MRFF requirements and plans for ORCID
+         , ROR, DOI and RAiD, as quoted in the MCDS guide, grouped by PID
+         .
+       5 tags: [funders, arc, nhmrc, mrff, pid, requirements, orcid, ror,
+          doi, raid, open-access]
+       6 timestamp: 2026-12-10T18:00:00+11:00
+       7 created: 2026-12-10T18:00:00+11:00
+     … +56 lines (ctrl+o to expand)
+
+● Write(wiki/doi-registration-agencies-and-authorities.md)
+  ⎿  Wrote 55 lines to wiki/doi-registration-agencies-and-authorities.md
+       1 ---
+       2 type: concept
+       3 title: DOI Registration Agencies and Authorities
+       4 description: How DOI.org, DataCite and Crossref relate, what min
+         ting and custody mean, and how ORCID and ROR operate as independ
+         ent registries, from the MCDS guide appendix.
+       5 tags: [doi, datacite, crossref, registration-agency, minting, or
+         cid, ror, governance]
+       6 timestamp: 2026-12-10T18:00:00+11:00
+       7 created: 2026-12-10T18:00:00+11:00
+     … +48 lines (ctrl+o to expand)
+
+❯ but clarify that IGSN and RAiD, while separate identifiers, both leverage the 
+  DataCite infrastructure. And replace "so the prefix is ultimately             
+  meaningless" with "should not be used to determine relationships".            
+
+● I'll make both changes in the DOI authorities page.
+
+● Update(wiki/doi-registration-agencies-and-authorities.md)
+  ⎿  Added 3 lines, removed 2 lines
+      17 
+      18  ## Structure of the DOI system
+      19 
+      20 -- DOI.org provides top-level governance and federation services
+         - to registration agencies (for example DataCite and Crossref). 
+         -Several identifier systems, such as IGSN and [RAiD](raid.md), u
+         -se it (source: Guide for MCDS and the Australian PID Strategy.m
+         -d).                                                            
+      21 -- DataCite is a registration agency that provides infrastructur
+         -e. For example, metadata for a DataCite DOI can be read through
+         - the DataCite API at `https://api.datacite.org/dois/{doi}`. Cro
+         -ssref covers publisher-produced publications (source: same).   
+      20 +- DOI.org provides top-level governance and federation services
+         + to registration agencies (for example DataCite and Crossref). 
+         +Several identifier systems, such as [IGSN](igsn.md) and [RAiD](
+         +raid.md), leverage this DOI system (source: Guide for MCDS and 
+         +the Australian PID Strategy.md).                               
+      21 +- IGSN and RAiD are separate identifiers from DOIs, but both le
+         +verage the DataCite infrastructure (clarification provided by t
+         +he user during ingest; the guide's appendix lists IGSN metadata
+         + as mapped onto DataCite DOIs).                                
+      22 +- DataCite is a registration agency that provides infrastructur
+         +e. For example, metadata for a DataCite DOI can be read through
+         + the DataCite API at `https://api.datacite.org/dois/{doi}`. Cro
+         +ssref covers publisher-produced publications (source: Guide for
+         + MCDS and the Australian PID Strategy.md).                     
+      23  - Creating a DOI is often called "minting", and the minting org
+          anisation is often treated as the custodian of its DOIs.
+      24  - A DOI prefix (such as "10.26188") initially indicates one of
+          a small number of repositories the organisation holds. Any DOI
+          can later be transferred to another repository, organisation or
+           registration agency, so the prefix is ultimately meaningless,
+          although it helps assure uniqueness at minting.
+      25  - A DataCite API call returns information about the client repo
+          sitory and provider organisation, for example `{"client":{"data
+          ":{"id":"unimelb.repo1","type":"clients"}},"provider":{"data":{
+          "id":"unimelb","type":"providers"}}}`.
+
+● Update(wiki/doi-registration-agencies-and-authorities.md)
+  ⎿  Added 1 line, removed 1 line
+      21  - IGSN and RAiD are separate identifiers from DOIs, but both le
+          verage the DataCite infrastructure (clarification provided by t
+          he user during ingest; the guide's appendix lists IGSN metadata
+           as mapped onto DataCite DOIs).
+      22  - DataCite is a registration agency that provides infrastructur
+          e. For example, metadata for a DataCite DOI can be read through
+           the DataCite API at `https://api.datacite.org/dois/{doi}`. Cro
+          ssref covers publisher-produced publications (source: Guide for
+           MCDS and the Australian PID Strategy.md).
+      23  - Creating a DOI is often called "minting", and the minting org
+          anisation is often treated as the custodian of its DOIs.
+      24 -- A DOI prefix (such as "10.26188") initially indicates one of 
+         -a small number of repositories the organisation holds. Any DOI 
+         -can later be transferred to another repository, organisation or
+         - registration agency, so the prefix is ultimately meaningless, 
+         -although it helps assure uniqueness at minting.                
+      24 +- A DOI prefix (such as "10.26188") initially indicates one of 
+         +a small number of repositories the organisation holds. Any DOI 
+         +can later be transferred to another repository, organisation or
+         + registration agency, so the prefix should not be used to deter
+         +mine relationships, although it helps assure uniqueness at mint
+         +ing.                                                           
+      25  - A DataCite API call returns information about the client repo
+          sitory and provider organisation, for example `{"client":{"data
+          ":{"id":"unimelb.repo1","type":"clients"}},"provider":{"data":{
+          "id":"unimelb","type":"providers"}}}`.
+      26 
+      27  (Bullets 3 to 5: source: Guide for MCDS and the Australian PID
+          Strategy.md, Appendix.)
+
+● Update(wiki/doi-registration-agencies-and-authorities.md)
+  ⎿  Added 1 line, removed 1 line
+      24  - A DOI prefix (such as "10.26188") initially indicates one of
+          a small number of repositories the organisation holds. Any DOI
+          can later be transferred to another repository, organisation or
+           registration agency, so the prefix should not be used to deter
+          mine relationships, although it helps assure uniqueness at mint
+          ing.
+      25  - A DataCite API call returns information about the client repo
+          sitory and provider organisation, for example `{"client":{"data
+          ":{"id":"unimelb.repo1","type":"clients"}},"provider":{"data":{
+          "id":"unimelb","type":"providers"}}}`.
+      26 
+      27 -(Bullets 3 to 5: source: Guide for MCDS and the Australian PID 
+         -Strategy.md, Appendix.)                                        
+      27 +(Bullets 4 to 6: source: Guide for MCDS and the Australian PID 
+         +Strategy.md, Appendix.)                                        
+      28 
+      29  ## ORCID and ROR
+      30 
+
+❯ but change "leverage this DOI system" to "leverage this structure", and move  
+  the "IGSN and RAiD" point below the "DataCite is a registration agency"       
+  point.                                                                        
+
+● Update(wiki/doi-registration-agencies-and-authorities.md)
+  ⎿  Added 2 lines, removed 2 lines
+      17 
+      18  ## Structure of the DOI system
+      19 
+      20 -- DOI.org provides top-level governance and federation services
+         - to registration agencies (for example DataCite and Crossref). 
+         -Several identifier systems, such as [IGSN](igsn.md) and [RAiD](
+         -raid.md), leverage this DOI system (source: Guide for MCDS and 
+         -the Australian PID Strategy.md).                               
+      21 -- IGSN and RAiD are separate identifiers from DOIs, but both le
+         -verage the DataCite infrastructure (clarification provided by t
+         -he user during ingest; the guide's appendix lists IGSN metadata
+         - as mapped onto DataCite DOIs).                                
+      20 +- DOI.org provides top-level governance and federation services
+         + to registration agencies (for example DataCite and Crossref). 
+         +Several identifier systems, such as [IGSN](igsn.md) and [RAiD](
+         +raid.md), leverage this structure (source: Guide for MCDS and t
+         +he Australian PID Strategy.md).                                
+      21  - DataCite is a registration agency that provides infrastructur
+          e. For example, metadata for a DataCite DOI can be read through
+           the DataCite API at `https://api.datacite.org/dois/{doi}`. Cro
+          ssref covers publisher-produced publications (source: Guide for
+           MCDS and the Australian PID Strategy.md).
+      22 +- IGSN and RAiD are separate identifiers from DOIs, but both le
+         +verage the DataCite infrastructure (clarification provided by t
+         +he user during ingest; the guide's appendix lists IGSN metadata
+         + as mapped onto DataCite DOIs).                                
+      23  - Creating a DOI is often called "minting", and the minting org
+          anisation is often treated as the custodian of its DOIs.
+      24  - A DOI prefix (such as "10.26188") initially indicates one of
+          a small number of repositories the organisation holds. Any DOI
+          can later be transferred to another repository, organisation or
+           registration agency, so the prefix should not be used to deter
+          mine relationships, although it helps assure uniqueness at mint
+          ing.
+      25  - A DataCite API call returns information about the client repo
+          sitory and provider organisation, for example `{"client":{"data
+          ":{"id":"unimelb.repo1","type":"clients"}},"provider":{"data":{
+          "id":"unimelb","type":"providers"}}}`.
+
+● Now I'll rewrite the five PID pages, which were stubs.
+
+● Write(wiki/raid.md)
+  ⎿  Added 30 lines, removed 9 lines
+       1  ---
+       2  type: priority-pid
+       3  title: RAiD (Research Activity Identifier)
+       4 -description: A persistent identifier for research activities an
+         -d projects; mentioned in the 2024 Strategy only via the ARDC's 
+         -RAiD Product Manager role on the Taskforce, not otherwise detai
+         -led in this source.                                            
+       4 +description: A persistent identifier for research activities an
+         +d projects, acting as a correctable, evolving metadata record t
+         +hat links contributors, organisations, funding and outputs; hel
+         +d in MCDS researchProject objects.                             
+       5  resource: https://www.raid.org/
+       6 -tags: [priority-pid, raid, research-activity-identifier]       
+       7 -timestamp: 2026-07-23                                          
+       6 +tags: [priority-pid, raid, research-activity-identifier, mcds] 
+       7 +timestamp: 2026-12-10T18:00:00+11:00                           
+       8  created: 2026-07-23
+       9 -aliases: [RAiD, Research Activity Identifier]                  
+       9 +aliases: [RAiD, RAiDs, Research Activity Identifier]           
+      10  ---
+      11  # RAiD (Research Activity Identifier)
+      12 
+      13 -**Summary**: RAiD is a persistent identifier for research activ
+         -ities/projects. This page is a stub: the 2024 Strategy document
+         - mentions RAiD only indirectly, via Dr Shawn Ross's role as "Pr
+         -oduct Manager (RAiD), ARDC" on the National PID Strategy Taskfo
+         -rce (source: australian-national-pid-strategy-2024.pdf).       
+      13 +**Summary**: RAiD is an emerging global standard for representi
+         +ng a research activity or project, acting as a historical and e
+         +volving metadata profile of that activity (source: Guide for MC
+         +DS and the Australian PID Strategy.md). It is one of the five p
+         +riority PIDs in the Australian National PID Strategy.          
+      14 
+      15 -**Sources**: [Australian National PID Strategy 2024](australian
+         --national-pid-strategy-2024.md)                                
+      15 +**Sources**: [Guide for MCDS and the Australian PID Strategy](g
+         +uide-for-mcds-and-the-australian-pid-strategy.md), [Australian 
+         +National PID Strategy 2024](australian-national-pid-strategy-20
+         +24.md)                                                         
+      16 
+      17  ---
+      18 
+      19 -The only mention of RAiD in the 2024 Strategy is in the Acknowl
+         -edgements, identifying Taskforce member **Dr Shawn Ross** as "P
+         -roduct Manager (RAiD), [ARDC](ardc.md)" (source: australian-nat
+         -ional-pid-strategy-2024.pdf). The Strategy does not otherwise d
+         -escribe what RAiD is, how it works, or its scope.              
+      19 +## What it is                                                  
+      20 
+      21 -*Needs verification*: what RAiD identifies, how it relates to o
+         -ther [priority PIDs](persistent-identifier.md), and its role in
+         - the MCDS standard are not sourced from any document ingested i
+         -nto this wiki yet. This page should be expanded once a source d
+         -escribing RAiD directly (e.g. ARDC's RAiD documentation, or the
+         - National PID Strategy Roadmap) is ingested.                   
+      21 +A RAiD allows recognition of all contributors, participating or
+         +ganisations, and funding and infrastructure contributions, link
+         +ing them to every output and to subsequent projects, including 
+         +those occurring long after the project's official completion. U
+         +nlike publication and output DOIs, a RAiD is a correctable reco
+         +rd of recognition and contributions that continues to link to t
+         +he eventual impact of an activity (source: Guide for MCDS and t
+         +he Australian PID Strategy.md).                                
+      22 
+      23 +RAiD is a separate identifier from a [DOI](doi.md), but it leve
+         +rages the DataCite infrastructure (see [DOI Registration Agenci
+         +es and Authorities](doi-registration-agencies-and-authorities.m
+         +d)). The example RAiD in the guide has the form `https://raid.o
+         +rg/10.71826/e2a29a82`.                                         
+      24 +                                                               
+      25 +## In MCDS                                                     
+      26 +                                                               
+      27 +- Stored in the `projectUniqueIDs` array of a `researchProject`
+         +, as an `entityUniqueID` with `systemID` "RAiD" (source: Guide 
+         +for MCDS and the Australian PID Strategy.md). See [MCDS PID Sch
+         +ema Objects](mcds-pid-schema-objects.md) and [MCDS Object-to-PI
+         +D Mapping](mcds-pid-object-mapping.md).                        
+      28 +- In RAiD metadata, `relatedObject` lists the DOIs of outputs a
+         +nd `contributor` lists contributor ORCIDs. In ORCID metadata, t
+         +he `memberships` section can list a RAiD (see [MCDS Rich Linkin
+         +g](mcds-rich-linking.md)).                                     
+      29 +- Other objects (researchApplication, researchAward, researchRe
+         +source, researchData, researchOutcome and researchImpact) link 
+         +to a researchProject to reach its RAiD.                        
+      30 +                                                               
+      31 +## Implementation advice                                       
+      32 +                                                               
+      33 +Systems should record a RAiD as the primary identifier for proj
+         +ects, read RAiD metadata, and mint and update RAiDs. An institu
+         +tion should not assume it is the sole authority for a project R
+         +AiD, so systems should read the record before updating it and c
+         +heck for an existing RAiD before minting one (source: Guide for
+         + MCDS and the Australian PID Strategy.md). See [PID Information
+         + System Implementation](pid-information-system-implementation.m
+         +d).                                                            
+      34 +                                                               
+      35 +## Funder position                                             
+      36 +                                                               
+      37 +The ARC will encourage Administering Organisations to mint a RA
+         +iD for ARC funded projects and will request them where availabl
+         +e (source: Guide for MCDS and the Australian PID Strategy.md, q
+         +uoting the ARC PID Action Plan). See [Funder PID Requirements](
+         +funder-pid-requirements.md).                                   
+      38 +                                                               
+      39  ## Related pages
+      40 
+      41  - [Persistent Identifier (PID)](persistent-identifier.md)
+      42  - [ARDC](ardc.md)
+      43  - [Australian National PID Strategy 2024](australian-national-p
+          id-strategy-2024.md)
+      44  - [ORCID](orcid.md)
+      45 +- [ROR](ror.md)                                                
+      46 +- [DOI](doi.md)                                                
+      47 +- [IGSN](igsn.md)                                              
+      48 
+      49  ## Citations
+      50 
+      32 -- [1] [Australian National Persistent Identifier (PID) Strategy
+         - 2024](https://doi.org/10.5281/zenodo.10656276)                
+      51 +- [1] [Guide for MCDS and the Australian PID Strategy](../raw/G
+         +uide%20for%20MCDS%20and%20the%20Australian%20PID%20Strategy.md)
+      52 +- [2] [Australian National Persistent Identifier (PID) Strategy
+         + 2024](https://doi.org/10.5281/zenodo.10656276) (mentions RAiD 
+         +only through the ARDC RAiD Product Manager's Taskforce role, Dr
+         + Shawn Ross)                                                   
+      53 +- [3] [RAiD core metadata](https://metadata.raid.org/en/v1.6/co
+         +re/core.html) (cited by the guide)                             
+
+● Write(wiki/ror.md)
+  ⎿  Added 26 lines, removed 9 lines
+       1  ---
+       2  type: priority-pid
+       3  title: ROR (Research Organization Registry)
+       4 -description: A persistent identifier for research organisations
+         -; not mentioned in the 2024 Strategy document, recorded here as
+         - a stub pending a source that describes it.                    
+       4 +description: The global standard for unambiguously identifying 
+         +research organisations, held in MCDS organisation objects as an
+         + organisationUniqueID with type "ROR".                         
+       5  resource: https://ror.org
+       6 -tags: [priority-pid, ror, research-organization-registry]      
+       7 -timestamp: 2026-07-23                                          
+       6 +tags: [priority-pid, ror, research-organization-registry, mcds]
+       7 +timestamp: 2026-12-10T18:00:00+11:00                           
+       8  created: 2026-07-23
+       9 -aliases: [ROR, Research Organization Registry, Research Organis
+         -ation Registry]                                                
+       9 +aliases: [ROR, RORs, Research Organization Registry, Research O
+         +rganisation Registry]                                          
+      10  ---
+      11  # ROR (Research Organization Registry)
+      12 
+      13 -**Summary**: ROR is a persistent identifier for research organi
+         -sations. *Needs verification*: ROR is not mentioned anywhere in
+         - the *Australian National PID Strategy 2024* document; this pag
+         -e exists as a placeholder because ROR is one of the priority PI
+         -Ds relevant to this wiki's subject.                            
+      13 +**Summary**: ROR is the global standard for unambiguously ident
+         +ifying research organisations (source: Guide for MCDS and the A
+         +ustralian PID Strategy.md). It is one of the five priority PIDs
+         + in the Australian National PID Strategy. The 2024 Strategy doc
+         +ument itself does not mention ROR.                             
+      14 
+      15 -**Sources**: none yet — no ingested source describes ROR.      
+      15 +**Sources**: [Guide for MCDS and the Australian PID Strategy](g
+         +uide-for-mcds-and-the-australian-pid-strategy.md)              
+      16 
+      17  ---
+      18 
+      19 -No content has been ingested about ROR yet. This stub page exis
+         -ts to reserve a place in the wiki for the Research Organization
+         - Registry, one of the priority PIDs relevant to Australia's PID
+         - landscape and the MCDS standard.                              
+      19 +## What it is                                                  
+      20 
+      21 -*Needs verification*: all details about ROR (what it identifies
+         -, its governance, its relationship to other [priority PIDs](per
+         -sistent-identifier.md)) should be added once a source is ingest
+         -ed — none of the sources ingested so far mention it.           
+      21 +Collaborating organisations provide significant funding, intell
+         +ectual property, support and infrastructure to many research st
+         +rategies and projects. RORs help organisations identify the ext
+         +ernal research outputs they have contributed to, and identify s
+         +ignificant outcomes, impact and high-value collaborators. This 
+         +business intelligence supports internal and external reporting,
+         + investment analysis, policy analysis and decision making (sour
+         +ce: Guide for MCDS and the Australian PID Strategy.md).        
+      22 
+      23 +RORs track organisations over time regardless of name changes, 
+         +parent and subsidiary relationships, and changing internal stru
+         +ctures. Any organisation that produces, funds, facilitates, man
+         +ages, publishes or is involved in scholarly research can obtain
+         + one. ROR is an independent, centralised global registry, not p
+         +art of the DOI system (see [DOI Registration Agencies and Autho
+         +rities](doi-registration-agencies-and-authorities.md)).        
+      24 +                                                               
+      25 +## In MCDS                                                     
+      26 +                                                               
+      27 +- Stored in the `organisationUniqueIDs` array of an `organisati
+         +on`, as an `organisationUniqueID` with `organisationUniqueIDTyp
+         +e` "ROR" and `organisationID` carrying the `https://ror.org/` p
+         +refix (source: Guide for MCDS and the Australian PID Strategy.m
+         +d). See [MCDS PID Schema Objects](mcds-pid-schema-objects.md). 
+      28 +- Other objects link to an organisation to carry a ROR: adminis
+         +tering organisations (applications, projects), recipient organi
+         +sations and funding parties (awards), publishers (outputs) and 
+         +resource administrators.                                       
+      29 +- Using a ROR to show who maintains a property's definition or 
+         +format in some MCDS examples is not a requirement of the Nation
+         +al PID Strategy.                                               
+      30 +                                                               
+      31 +## Implementation advice and funder position                   
+      32 +                                                               
+      33 +Systems should record a ROR as the primary identifier for any o
+         +rganisation, and institutions must be able to apply their own R
+         +OR to released metadata (source: Guide for MCDS and the Austral
+         +ian PID Strategy.md). The ARC requires ROR identifiers for Admi
+         +nistering Organisations applying for grants, and NHMRC plans to
+         + require them. See [Funder PID Requirements](funder-pid-require
+         +ments.md).                                                     
+      34 +                                                               
+      35  ## Related pages
+      36 
+      37  - [Persistent Identifier (PID)](persistent-identifier.md)
+      38  - [ORCID](orcid.md)
+      39  - [RAiD](raid.md)
+      40 +- [DOI](doi.md)                                                
+      41 +- [IGSN](igsn.md)                                              
+      42 +- [MCDS Object-to-PID Mapping](mcds-pid-object-mapping.md)     
+      43 
+      44  ## Citations
+      45 
+      31 -None yet.                                                      
+      46 +- [1] [Guide for MCDS and the Australian PID Strategy](../raw/G
+         +uide%20for%20MCDS%20and%20the%20Australian%20PID%20Strategy.md)
+      47 +- [2] [ROR Scope and Criteria for Inclusion](https://ror.org/re
+         +gistry/#scope-and-criteria-for-inclusion) (cited by the guide) 
+      48 +- [3] [ROR data structure](https://ror.readme.io/docs/ror-data-
+         +structure) (cited by the guide)                                
+
+● Write(wiki/doi.md)
+  ⎿  Added 38 lines, removed 9 lines
+       1  ---
+       2  type: priority-pid
+       3  title: DOI (Digital Object Identifier)
+       4 -description: A persistent identifier widely used for research o
+         -utputs and publications; not discussed as a PID scheme in the 2
+         -024 Strategy body text (it appears only inside citation URLs), 
+         -recorded here as a stub.                                       
+       5 -tags: [priority-pid, doi, digital-object-identifier]           
+       6 -timestamp: 2026-07-23                                          
+       4 +description: The global standard for identifying and citing res
+         +earch assets, used in MCDS for outputs, awards and resources (i
+         +nstruments and services), wrapped in a researchIdentifier objec
+         +t.                                                             
+       5 +resource: https://www.doi.org                                  
+       6 +tags: [priority-pid, doi, digital-object-identifier, datacite, 
+         +crossref, mcds]                                                
+       7 +timestamp: 2026-12-10T18:00:00+11:00                           
+       8  created: 2026-07-23
+       8 -aliases: [DOI, Digital Object Identifier]                      
+       9 +aliases: [DOI, DOIs, Digital Object Identifier]                
+      10  ---
+      11  # DOI (Digital Object Identifier)
+      12 
+      12 -**Summary**: DOI is a widely used persistent identifier, most c
+         -ommonly for publications and datasets. *Needs verification*: th
+         -e 2024 Strategy document does not discuss DOI as a PID scheme i
+         -n its body text — DOIs appear only within citation URLs. This p
+         -age is a placeholder pending a source that describes DOI direct
+         -ly.                                                            
+      13 +**Summary**: A DOI is the global standard for identifying and c
+         +iting research assets that are produced (outputs) or built upon
+         + (inputs), such as creative works, knowledge assets and digital
+         + assets (source: Guide for MCDS and the Australian PID Strategy
+         +.md). It is one of the five priority PIDs in the Australian Nat
+         +ional PID Strategy.                                            
+      14 
+      14 -**Sources**: none yet — no ingested source describes DOI as a c
+         -oncept.                                                        
+      15 +**Sources**: [Guide for MCDS and the Australian PID Strategy](g
+         +uide-for-mcds-and-the-australian-pid-strategy.md)              
+      16 
+      17  ---
+      18 
+      18 -No content has been ingested about DOI as a PID scheme yet. The
+         - *Australian National PID Strategy 2024* itself is identified b
+         -y a DOI (see [Australian National PID Strategy 2024](australian
+         --national-pid-strategy-2024.md)) (source: australian-national-p
+         -id-strategy-2024.pdf), and the *Incentives* cost-benefit report
+         - it cites is also identified by DOI (10.5281/zenodo.7100578) (s
+         -ource: australian-national-pid-strategy-2024.pdf) — but neither
+         - of these is the Strategy discussing DOI as a priority PID conc
+         -ept.                                                           
+      19 +## Two roles for DOIs                                          
+      20 
+      20 -*Needs verification*: all substantive details about DOI (regist
+         -ration agencies, resolution, relationship to other [priority PI
+         -Ds](persistent-identifier.md)) should be added once a source de
+         -scribing DOI directly is ingested.                             
+      21 +The guide describes DOIs in two groups (source: Guide for MCDS 
+         +and the Australian PID Strategy.md):                           
+      22 
+      23 +- **Inputs and outputs.** DOIs enable persistent and consistent
+         + citation and discovery of assets, as one of the standard measu
+         +res of future research impact, and retention of and access to a
+         +ssets and integrity records over time.                         
+      24 +- **Awards and instruments.** An emerging identifier for other 
+         +inputs to research, such as awards, funding, necessary instrume
+         +nts and facilities.                                            
+      25 +                                                               
+      26 +DataCite and Crossref both provide award DOI types. Instruments
+         + should follow the PIDInst metadata schema, using a DataCite DO
+         +I with `resourceTypeGeneral` of `Instrument` or `Service`.     
+      27 +                                                               
+      28 +## In MCDS                                                     
+      29 +                                                               
+      30 +- Stored as a `researchIdentifier` object (wrapping an `entityU
+         +niqueID` with `systemID` "DOI") in `researchAwardUniqueIDs` (aw
+         +ards), `researchUniqueIDs` (outputs) and `researchResourceUniqu
+         +eIDs` (resources) (source: Guide for MCDS and the Australian PI
+         +D Strategy.md). As of MCDS v2.1.1, DOIs are always captured thi
+         +s way. See [MCDS PID Schema Objects](mcds-pid-schema-objects.md
+         +).                                                             
+      31 +- `@.identifier.organisationUniqueID.organisationID` is `"https
+         +://www.crossref.org"` or `"https://datacite.org"`, to show the 
+         +kind of DOI. `researchIdentifierType` takes values from the int
+         +ernational research identifier types reference data.           
+      32 +- researchOutput type and contributor role should preferably us
+         +e DataCite or Crossref types.                                  
+      33 +- researchOutcome `outputIDs[]` hold evidentiary output DOIs.  
+      34 +                                                               
+      35 +## Funder position                                             
+      36 +                                                               
+      37 +The ARC and NHMRC require DOIs for research outputs listed in f
+         +inal reports, and ARC outputs must include the grant DOI. See [
+         +Funder PID Requirements](funder-pid-requirements.md).          
+      38 +                                                               
+      39 +## Registration agencies                                       
+      40 +                                                               
+      41 +DOI.org governs registration agencies such as DataCite and Cros
+         +sref. See [DOI Registration Agencies and Authorities](doi-regis
+         +tration-agencies-and-authorities.md). The 2024 Strategy documen
+         +t does not discuss DOI as a PID scheme (DOIs appear there only 
+         +inside citation URLs) (source: australian-national-pid-strategy
+         +-2024.pdf).                                                    
+      42 +                                                               
+      43  ## Related pages
+      44 
+      45  - [Persistent Identifier (PID)](persistent-identifier.md)
+      46  - [Australian National PID Strategy 2024](australian-national-p
+          id-strategy-2024.md)
+      47 +- [ORCID](orcid.md)                                            
+      48 +- [ROR](ror.md)                                                
+      49 +- [RAiD](raid.md)                                              
+      50 +- [IGSN](igsn.md)                                              
+      51 +- [MCDS Object-to-PID Mapping](mcds-pid-object-mapping.md)     
+      52 
+      53  ## Citations
+      54 
+      29 -- [1] [Australian National Persistent Identifier (PID) Strategy
+         - 2024](https://doi.org/10.5281/zenodo.10656276) (DOI cited as a
+         -n example only)                                                
+      55 +- [1] [Guide for MCDS and the Australian PID Strategy](../raw/G
+         +uide%20for%20MCDS%20and%20the%20Australian%20PID%20Strategy.md)
+      56 +- [2] [Australian National Persistent Identifier (PID) Strategy
+         + 2024](https://doi.org/10.5281/zenodo.10656276) (DOI cited as a
+         +n example only)                                                
+      57 +- [3] [DataCite metadata schema properties](https://datacite-me
+         +tadata-schema.readthedocs.io/en/4.6/properties/) (cited by the 
+         +guide)                                                         
+      58 +- [4] [Crossref required and recommended elements](https://www.
+         +crossref.org/documentation/schema-library/required-recommended-
+         +elements/) (cited by the guide)                                
+
+● Write(wiki/igsn.md)
+  ⎿  Added 12 lines, removed 10 lines
+       1  ---
+       2  type: priority-pid
+       3  title: IGSN (International Generic Sample Number)
+       4 -description: A persistent identifier for physical samples; not 
+         -mentioned in the 2024 Strategy document, recorded here as a stu
+         -b pending a source that describes it.                          
+       4 +description: An international standard for identifying physical
+         + research samples; one of the five Australian priority PIDs but
+         + not yet referenced in the MCDS standard.                      
+       5  resource: https://ev.igsn.org/
+       6 -tags: [priority-pid, igsn, international-generic-sample-number]
+       7 -timestamp: 2026-07-23                                          
+       6 +tags: [priority-pid, igsn, international-generic-sample-number,
+         + mcds]                                                         
+       7 +timestamp: 2026-12-10T18:00:00+11:00                           
+       8  created: 2026-07-23
+       9 -aliases: [IGSN, International Generic Sample Number]           
+       9 +aliases: [IGSN, IGSNs, International Generic Sample Number]    
+      10  ---
+      11  # IGSN (International Generic Sample Number)
+      12 
+      13 -**Summary**: IGSN is a persistent identifier for physical sampl
+         -es. *Needs verification*: IGSN is not mentioned anywhere in the
+         - *Australian National PID Strategy 2024* document; this page ex
+         -ists as a placeholder because IGSN is one of the priority PIDs 
+         -relevant to this wiki's subject.                               
+      13 +**Summary**: IGSN is an international standard for identifying 
+         +research physical samples. It is one of the five priority PIDs 
+         +in the Australian National PID Strategy, but the MCDS standard 
+         +does not refer to it at this point (source: Guide for MCDS and 
+         +the Australian PID Strategy.md).                               
+      14 
+      15 -**Sources**: none yet — no ingested source describes IGSN.     
+      15 +**Sources**: [Guide for MCDS and the Australian PID Strategy](g
+         +uide-for-mcds-and-the-australian-pid-strategy.md)              
+      16 
+      17  ---
+      18 
+      19 -No content has been ingested about IGSN yet. This stub page exi
+         -sts to reserve a place in the wiki for the International Generi
+         -c Sample Number, one of the priority PIDs relevant to Australia
+         -'s PID landscape.                                              
+      19 +- The guide gives no MCDS encoding rules for IGSN, and no MCDS 
+         +object maps to it (source: Guide for MCDS and the Australian PI
+         +D Strategy.md).                                                
+      20 +- IGSN is a separate identifier from a [DOI](doi.md), but it le
+         +verages the DataCite infrastructure. The guide's appendix links
+         + IGSN metadata recommendations that map onto DataCite DOIs, and
+         + gives an example IGSN `https://doi.org/10.60510/icdp5054ehw100
+         +1`, also written `igsn:10.60510/icdp5054ehw1001` (source: same)
+         +. See [DOI Registration Agencies and Authorities](doi-registrat
+         +ion-agencies-and-authorities.md).                              
+      21 +- The 2024 Strategy document does not mention IGSN (source: aus
+         +tralian-national-pid-strategy-2024.pdf).                       
+      22 
+      21 -*Needs verification*: all details about IGSN (what it identifie
+         -s, its governance, its relationship to other [priority PIDs](pe
+         -rsistent-identifier.md)) should be added once a source is inges
+         -ted — none of the sources ingested so far mention it.          
+      22 -                                                               
+      23  ## Related pages
+      24 
+      25  - [Persistent Identifier (PID)](persistent-identifier.md)
+      26  - [ORCID](orcid.md)
+      27  - [RAiD](raid.md)
+      28  - [ROR](ror.md)
+      29 +- [DOI](doi.md)                                                
+      30 
+      31  ## Citations
+      32 
+      32 -None yet.                                                      
+      33 +- [1] [Guide for MCDS and the Australian PID Strategy](../raw/G
+         +uide%20for%20MCDS%20and%20the%20Australian%20PID%20Strategy.md)
+      34 +- [2] [IGSN metadata recommendations (DataCite)](https://suppor
+         +t.datacite.org/docs/igsn-id-metadata-recommendations) (cited by
+         + the guide)                                                    
+
+● Now the ORCID update and the link additions on the other existing pages.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● The ingest of the guide is finished. The checks I ran found no broken relative
+  links, no orphan pages and no em dashes in the new or rewritten pages. raw/
+  is unchanged, and the README.md change was already there before I started.
+
+  New pages in wiki/
+  - guide-for-mcds-and-the-australian-pid-strategy.md is the summary page. Its
+    resource is the relative link to the raw .md. It links the PDF in the
+    Sources, Citations and intro, and holds a verbatim copy of the source under
+    ## Content.
+  - Seven concept pages:
+    - mcds-mortarcaps-higher-learning-data-standard.md
+    - mcds-pid-schema-objects.md
+    - mcds-pid-object-mapping.md
+    - mcds-rich-linking.md
+    - pid-information-system-implementation.md
+    - funder-pid-requirements.md
+    - doi-registration-agencies-and-authorities.md
+
+  Updated pages
+  - I rewrote raid.md, ror.md, doi.md and igsn.md (previously stubs) and
+    expanded orcid.md.
+  - I added links to the guide in persistent-identifier.md,
+    australian-national-pid-strategy-2024.md, national-pid-strategy-roadmap.md
+    and ardc.md.
+  - index.md and log.md carry the new and changed pages under ## 2026-12-10.
+
+  Your wording changes
+  - The MCDS package includes the JSON Schema and sample files, and MortarCAPS
+    members download them from InfoCAPS.
+  - IGSN and RAiD are separate identifiers that both leverage the DataCite
+    infrastructure. I attributed this to you in the wiki, because the guide's
+    appendix only says IGSN maps onto DataCite DOIs. I also repeated it on the
+    raid.md and igsn.md pages, which you didn't mention.
+  - The DOI prefix wording and "leverage this structure" are as you specified,
+    and the IGSN and RAiD point now sits below the DataCite point.
+
+  I did not verify the Zenodo, ARC or NHMRC references, as you asked. The funder
+  quotes are reproduced as the guide gives them, and the pages say so.
+
+  Please run /export to save this conversation in conversations/, named with the
+  current date and time. I can't run it myself.
+
+✻ Cooked for 3m 11s · done 6:45 PM

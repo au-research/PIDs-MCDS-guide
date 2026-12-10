@@ -1,0 +1,615 @@
+ ▐▛███▜▌   Claude Code v2.1.209
+▝▜█████▛▘  Sonnet 5 · Claude Enterprise
+  ▘▘ ▝▝    /…/Projects/MCDS-ARDC-PIDs-OKF
+
+ ⚠ Your login expires in 4 days · run /login to renew
+
+❯ Could you please ingest this https://zenodo.org/records/10656276/files/Austra 
+  lian%20National%20PID%20Strategy%202024%20-%20Digital.pdf                     
+
+● I'll start by understanding the current wiki structure and reviewing the
+  source document content before planning the ingest.
+
+● Explore(Explore current wiki and raw folder structure)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● Fetch(https://zenodo.org/records/10656276/files/Australian%20National%20PID%20
+       Strategy%202024%20-%20Digital.pdf)
+  ⎿  Received 2.8MB (200 OK)
+
+● Agent "Explore current wiki and raw folder structure" finished · 35s
+
+  Read 1 file (ctrl+o to expand)
+
+● Updated plan
+  ⎿  /plan to preview
+
+● User approved Claude's plan
+  ⎿  Plan saved to: ~/.claude/plans/could-you-please-ingest-smooth-crab.md · 
+     /plan to edit
+     Ingest: Australian National PID Strategy 2024
+
+     Context
+
+     The user wants to ingest a new source into the LLM Wiki: the Australian 
+     National PID Strategy 2024 PDF, published on Zenodo at
+     https://zenodo.org/records/10656276/files/Australian%20National%20PID%20Str
+     ategy%202024%20-%20Digital.pdf
+
+     This is the first source ever ingested into this wiki. Investigation
+     confirmed:
+     - raw/ is empty (only raw/assets/.gitkeep)
+     - wiki/ contains only an empty wiki/log.md, no wiki/index.md, no page files
+     - conversations/ is empty
+     - No root-level index.md or log.md exist
+
+     So this ingest will bootstrap the wiki's first summary page and establish
+     wiki/index.md, wiki/log.md, and a root index.md/log.md if the
+     working-folder convention is followed too.
+
+     WebFetch could not extract readable text from the PDF directly (Zenodo
+     serves the raw PDF binary; WebFetch's markdown conversion only works for
+     HTML, so the underlying model just saw binary/structural PDF data). The
+     correct approach is to download the PDF into raw/ and use the Read tool,
+     which has native PDF text-extraction support, to read it locally once
+     saved.
+
+     Plan (follows the documented "Ingest workflow" in CLAUDE.md exactly)
+
+     1. Download the source. Fetch the PDF and save it unmodified into
+     raw/australian-national-pid-strategy-2024.pdf. This file is immutable once
+     saved — never edited afterward.
+     2. Read the full source. Use Read (with pages ranges as needed, since PDFs
+     cap at 20 pages/request) to read the entire document.
+     3. Discuss key takeaways with the user before writing anything. Summarize
+     the strategy's goals, pillars, named priority PIDs (e.g. ORCID, ROR, RAiD,
+     DOI/Handle, ISNI, etc. — to be confirmed from the actual text), named
+     actions, and stakeholders. Confirm with the user which points are most
+     important to capture and how they'd like concepts split up, since a single
+     source can touch 10-15 wiki pages per the CLAUDE.md guidance.
+     4. Create the summary page wiki/australian-national-pid-strategy-2024.md
+     following the CLAUDE.md "Summary Page format" exactly (frontmatter: type,
+     title, description, resource, tags, timestamp, created; sections: intro
+     paragraph starting "In summary,", Sources, Headlines, Things, Citations,
+     Content with full text appended).
+     5. Create concept pages in wiki/ for major ideas/entities surfaced in
+     discussion with the user — likely candidates based on the topic (to be
+     confirmed against actual content): the National PID Strategy itself as
+     distinct from priority PID concepts, MCDS, ARDC, and individual priority
+     PID systems named in the strategy. Each follows the "Concept Page format"
+     (frontmatter incl. aliases; Summary, Sources, body with links, Related
+     pages, Citations).
+     6. Cross-link. Add relative wiki-links between the summary page and each
+     new concept page, and between concept pages where relevant.
+     7. Update wiki/index.md. Since it doesn't exist yet, create it, listing
+     every new page with * [title](pagefile.md) - description.
+     8. Append to wiki/log.md under a ## 2026-07-22 heading, one bullet per file
+     created, in the format * **ingest** | [file](file.md) | Title.
+     9. Export the conversation. Run /export with a filename based on the
+     current date-time into conversations/.
+
+     Notes / things to confirm with the user during step 3 (not now)
+
+     - Exact set of concept pages to spin out depends on what the strategy
+     document actually contains — will be decided collaboratively per
+     CLAUDE.md's ingest workflow (discuss before writing).
+     - Root-level index.md/log.md (working-folder ToC/log, distinct from wiki/)
+     don't exist yet either — CLAUDE.md describes them but the ingest workflow
+     section only mandates updating wiki/index.md and wiki/log.md. Will leave
+     root-level files alone unless the user asks, since the ingest workflow
+     doesn't call for them.
+
+     Verification
+
+     - Confirm raw/australian-national-pid-strategy-2024.pdf opens and matches
+     the source.
+     - Confirm every new wiki/*.md file validates against its template (required
+     frontmatter keys present, sections present).
+     - Confirm wiki/index.md has one line per page and wiki/log.md has one dated
+     entry per created file.
+     - Confirm a new file appears in conversations/.
+
+● Plan approved. Now I'll download the PDF into raw/.
+
+  Listed 1 directory, ran 1 shell command (ctrl+o to expand)
+
+● Downloaded successfully (8 pages, 2.8MB). Now let's read the full document.
+
+  Read 1 file (ctrl+o to expand)
+
+● I've read the full 8-page document. Before creating any wiki pages, here are
+  the key takeaways for us to align on.
+
+  Document overview:
+  - Australian National Persistent Identifier (PID) Strategy 2024, published by
+  ARDC, February 2024. DOI: 10.5281/zenodo.10656275.
+  - Developed via a national consultation process (workshops, working groups,
+  open submissions) guided by a National PID Strategy Taskforce (named members
+  listed, including Dr Shawn Ross — RAiD Product Manager, ARDC; Dr Joe Shapter —
+  Chair, Australian ORCID Governance Committee).
+  - It's explicitly a non-binding, stakeholder-driven vision, not top-down
+  policy, and is accompanied by a separate Roadmap document (not included in
+  this PDF — it's referenced but not reproduced).
+
+  Core content:
+  - Vision: "Accelerate Australian research quality, efficiency and impact
+  through universal use of connected persistent identifiers."
+  - The Opportunity — 4 ways PIDs maximise research investment value (reduce
+  duplication/improve reproducibility; catalyse cross-sector innovation; reduce
+  admin burden; help understand ecosystem relationships).
+  - The Strategy has two goals, each with sub-objectives:
+    - Improve Research Quality and Efficiency (3 objectives: FAIR-enable
+  research inputs, FAIR-enable research outputs, improve
+  reproducibility/provenance/attribution)
+    - Optimise the National Research and Innovation Ecosystem (2 objectives:
+  understand research impact/evaluate quality, map Australia's research
+  capability)
+  - Evidence base: cites Incentives to invest in identifiers (Brown, Jones,
+  Meadows, Murphy 2022, Zenodo DOI 10.5281/zenodo.7100578) — a cost-benefit
+  report finding up to 38,000 person-days/year could be saved via PIDs, and that
+  ORCID adoption alone already saves researchers 3-4 days per ARC grant
+  application.
+  - References the 2021 National Research Infrastructure (NRI) Roadmap, FAIR 
+  principles, and CARE Principles for Indigenous Data Sovereignty.
+
+  Note for our wiki's purpose: this strategy document is high-level policy — it
+  names ORCID explicitly as a proof-point, but does not enumerate the specific
+  "priority PIDs" (e.g. RAiD, ROR, DOI/Handle) or detail the MCDS standard
+  itself, despite that being this wiki's stated focus. Those specifics likely
+  live in the companion Roadmap document, which we don't have yet.
+
+  Given that, here's what I'd propose to create — happy to adjust:
+
+● User declined to answer questions
+  ⎿  · Which concept pages should we create alongside the summary page for this 
+     first ingest? (ARDC (organisation) / ORCID (PID system) / FAIR principles /
+     CARE principles)
+     · The strategy mentions a companion 'Roadmap' document (with the actual 
+     priority PID list) that isn't in this PDF. How should we handle it? (Note 
+     it, don't fetch yet (Recommended) / Try to find and ingest it now)
+
+● What would you like to clarify?
+
+✻ Cogitated for 3m 10s
+
+❯ That was a good list of concepts. Add to ORCID the other priority PIDs which  
+  are RAiD (Research Activity Identifier), ROR (Research Organization           
+  Registry), DOI (Digital Object Identifier), and IGSN (International Generic   
+  Sample Number). Are there any other concepts that you've identified?          
+
+● Good additions. A few things to flag before we lock in the list:
+
+  Sourcing caveat: this particular strategy PDF only names ORCID explicitly in
+  the body text (with the ARC savings example), and RAiD only indirectly, via Dr
+  Shawn Ross's title ("Product Manager (RAiD), ARDC") in the acknowledgements.
+  ROR, DOI, and IGSN aren't mentioned anywhere in this document's text at all —
+  DOI appears only inside citation URLs (e.g. doi.org/10.5281/zenodo...), not
+  discussed as a PID scheme. Per the wiki's citation rules, I can still create
+  concept pages for RAiD/ROR/DOI/IGSN since they're core to this wiki's overall
+  subject, but their content will need to be marked as "needing verification" /
+  sourced from general knowledge rather than this document, and they'll be quite
+  thin stubs until we ingest a source that actually describes them (e.g. the
+  companion Roadmap, or MCDS documentation). I want to confirm that's OK rather
+  than silently writing detailed claims not backed by this source.
+
+  Other concepts I noticed in the document that could warrant their own page:
+  1. Persistent Identifier (PID) — the umbrella concept itself (what a PID is,
+  FAIR/CARE linkage). Likely worth a foundational page since everything else
+  will link to it.
+  2. "Incentives to invest in identifiers" (2022 cost-benefit report) — cited
+  twice with specific figures (38,000 person-days/year; 3-4 days saved per
+  ORCID-enabled grant application). Could be its own short reference page, or
+  just a strong citation on the summary/ORCID pages.
+  3. National PID Strategy Taskforce — the named group of stakeholders who
+  guided the strategy. Minor; could just live as a section on the summary page
+  rather than its own concept page.
+  4. National Research Infrastructure (NRI) Roadmap (2021) — referenced once as
+  supporting evidence. Probably too thin for its own page; better as a citation.
+
+  My suggestion: definitely add #1 (PID umbrella concept), fold #2-4 into the 
+  summary page's Citations/Headlines rather than separate pages for now. Let me
+  know if you'd like it differently, and also — how would you like to handle the
+  companion Roadmap document (the one with the actual priority PID list) that
+  isn't in this PDF?
+
+✻ Cooked for 27s
+
+❯ OK to write those thin stubs. And your suggestions are good. One              
+  clarification, the Roadmap is an ongoing, iterative, collaborative and        
+  stakeholder-driven process of national action planning and tool development,  
+  it's not a document.                                                          
+
+● Understood — the Roadmap is a process, not a document, so it gets a concept
+  page (not a raw/ source) with that framing sourced explicitly to your
+  clarification rather than the PDF. Now creating all pages.
+
+● Write(wiki/persistent-identifier.md)
+  ⎿  Wrote 38 lines to wiki/persistent-identifier.md
+       1 ---
+       3 title: Persistent Identifier (PID)
+       4 description: A unique, machine-readable, interoperable identifie
+         r that uniquely and durably identifies a research entity, such a
+       5 tags: [pid, persistent-identifier, research-infrastructure, fair
+         , metadata]
+       7 created: 2026-07-22
+       8 aliases: [PID, PIDs, Persistent Identifier, Persistent Identifie
+         rs]
+      10 # Persistent Identifier (PID)
+     … +58 lines (ctrl+o to expand)
+● Update(wiki/persistent-identifier.md)
+  ⎿  Added 2 lines, removed 2 lines
+       3  title: Persistent Identifier (PID)
+       4  description: A unique, machine-readable, interoperable identifi
+          er that uniquely and durably identifies a research entity, such
+           as a person, organisation, output, project, sample or instrume
+          nt.
+       5  tags: [pid, persistent-identifier, research-infrastructure, fai
+          r, metadata]
+       6 -timestamp: 2026-07-22                                          
+       7 -created: 2026-07-22                                            
+       6 +timestamp: 2026-07-23                                          
+       7 +created: 2026-07-23                                            
+       8  aliases: [PID, PIDs, Persistent Identifier, Persistent Identifi
+          ers]
+       9  ---
+      10  # Persistent Identifier (PID)
+
+● Now creating the remaining concept pages.
+
+● Write(wiki/ardc.md)
+  ⎿  Wrote 36 lines to wiki/ardc.md
+       1 ---
+       2 type: organisation
+       3 title: Australian Research Data Commons (ARDC)
+         rganisation, enabled by NCRIS, which led development of the Aust
+         ralian National PID Strategy 2024.
+       5 resource: https://ardc.edu.au
+       6 tags: [organisation, research-infrastructure, ncris, ardc]
+       7 timestamp: 2026-07-23
+       9 aliases: [ARDC, Australian Research Data Commons]
+      10 ---
+     … +57 lines (ctrl+o to expand)
+
+❯ but for all Citations to the australian-national-pid-strategy-2024.pdf could  
+  you use the URL https://doi.org/10.5281/zenodo.10656276 instead of a relative 
+  link to the PDF.                                                              
+
+● Update(wiki/persistent-identifier.md)
+  ⎿  Added 1 line, removed 1 line
+      35  
+      36  ## Citations
+      37  
+      38 -- [1] [Australian National Persistent Identifier (PID) Strategy
+         - 2024](../raw/australian-national-pid-strategy-2024.pdf)       
+      38 +- [1] [Australian National Persistent Identifier (PID) Strategy
+         + 2024](https://doi.org/10.5281/zenodo.10656276)                
+
+● Update(wiki/ardc.md)
+  ⎿  Added 1 line, removed 1 line
+      32  
+      33  ## Citations
+      34  
+      35 -- [1] [Australian National Persistent Identifier (PID) Strategy
+         - 2024](../raw/australian-national-pid-strategy-2024.pdf)       
+      35 +- [1] [Australian National Persistent Identifier (PID) Strategy
+         + 2024](https://doi.org/10.5281/zenodo.10656276)                
+      36  - [2] [ardc.edu.au](https://ardc.edu.au)
+
+● Noted — I'll use https://doi.org/10.5281/zenodo.10656276 for all citations to
+  the Strategy going forward (both files created so far updated). One
+  transparency note: the PDF's own front matter prints its DOI as
+  10.5281/zenodo.10656275 (one digit different) — likely a Zenodo concept-DOI vs
+  version-DOI distinction, but flagging it since the two numbers do disagree.
+  I'll continue with ...10656276 as you specified.
+
+  Now creating the remaining priority-PID stub pages, FAIR/CARE pages, the
+  Roadmap page, and the summary page.
+
+● Write(wiki/orcid.md)
+  ⎿  Wrote 34 lines to wiki/orcid.md
+       1 ---
+       2 type: priority-pid
+       3 title: ORCID
+         tionally in Australia through the Australian ORCID Consortium, c
+         ited as a proven example of PID value in the Strategy.
+       5 resource: https://orcid.org
+       6 tags: [priority-pid, orcid, researcher-identifier]
+       7 timestamp: 2026-07-23
+       9 aliases: [ORCID, ORCID iD, Open Researcher and Contributor ID]
+      10 ---
+     … +50 lines (ctrl+o to expand)
+
+● Write(wiki/raid.md)
+  ⎿  Wrote 31 lines to wiki/raid.md
+       1 ---
+       2 type: priority-pid
+       4 description: A persistent identifier for research activities and
+          projects; mentioned in the 2024 Strategy only via the ARDC's RA
+         iD Product Manager role on the Taskforce, not otherwise detailed
+       5 tags: [priority-pid, raid, research-activity-identifier]
+       6 timestamp: 2026-07-23
+       7 created: 2026-07-23
+       9 ---
+      10 # RAiD (Research Activity Identifier)
+     … +40 lines (ctrl+o to expand)
+
+● Write(wiki/ror.md)
+  ⎿  Wrote 30 lines to wiki/ror.md
+       1 ---
+       2 type: priority-pid
+       4 description: A persistent identifier for research organisations;
+          not mentioned in the 2024 Strategy document, recorded here as a
+          stub pending a source that describes it.
+       6 timestamp: 2026-07-23
+       7 created: 2026-07-23
+       8 aliases: [ROR, Research Organization Registry, Research Organisa
+       9 ---
+      10 # ROR (Research Organization Registry)
+     … +33 lines (ctrl+o to expand)
+
+● Write(wiki/doi.md)
+  ⎿  Wrote 29 lines to wiki/doi.md
+       1 ---
+       2 type: priority-pid
+       4 description: A persistent identifier widely used for research ou
+         tputs and publications; not discussed as a PID scheme in the 202
+         4 Strategy body text (it appears only inside citation URLs), rec
+       5 tags: [priority-pid, doi, digital-object-identifier]
+       6 timestamp: 2026-07-23
+       7 created: 2026-07-23
+       9 ---
+      10 # DOI (Digital Object Identifier)
+     … +42 lines (ctrl+o to expand)
+
+● Write(wiki/igsn.md)
+  ⎿  Wrote 31 lines to wiki/igsn.md
+       1 ---
+       2 type: priority-pid
+       3 title: IGSN (International Generic Sample Number)
+         entioned in the 2024 Strategy document, recorded here as a stub 
+         pending a source that describes it.
+       5 tags: [priority-pid, igsn, international-generic-sample-number]
+       6 timestamp: 2026-07-23
+       7 created: 2026-07-23
+       9 ---
+      10 # IGSN (International Generic Sample Number)
+     … +33 lines (ctrl+o to expand)
+
+● Write(wiki/fair-principles.md)
+  ⎿  Wrote 32 lines to wiki/fair-principles.md
+       1 ---
+       2 type: principle
+       4 description: Findable, Accessible, Interoperable, Reusable — dat
+         a principles referenced in the Strategy's discussion of research
+          data challenges, which PIDs help satisfy.
+       6 timestamp: 2026-07-23
+       7 created: 2026-07-23
+       8 aliases: [FAIR, FAIR Principles, FAIR Data Principles, Findable 
+       9 ---
+      10 # FAIR Principles
+     … +45 lines (ctrl+o to expand)
+
+● Write(wiki/care-principles.md)
+  ⎿  Wrote 30 lines to wiki/care-principles.md
+       1 ---
+       2 type: principle
+       4 description: Collective benefit, Authority to control, Responsib
+         ility, and Ethics — principles cited alongside FAIR in the Strat
+         egy's discussion of research data challenges.
+       6 timestamp: 2026-07-23
+       7 created: 2026-07-23
+       8 aliases: [CARE, CARE Principles, CARE Principles for Indigenous 
+       9 ---
+      10 # CARE Principles for Indigenous Data Sovereignty
+     … +40 lines (ctrl+o to expand)
+
+● Write(wiki/national-pid-strategy-roadmap.md)
+  ⎿  Wrote 30 lines to wiki/national-pid-strategy-roadmap.md
+       1 ---
+       3 title: National PID Strategy Roadmap
+       4 description: An ongoing, iterative, collaborative and stakeholde
+         r-driven process of national action planning and tool developmen
+         .
+       5 tags: [roadmap, pid-strategy, national-action-plan, ardc]
+       7 created: 2026-07-23
+       8 aliases: [PID Roadmap, National PID Strategy Roadmap, the Roadma
+         p]
+      10 # National PID Strategy Roadmap
+     … +43 lines (ctrl+o to expand)
+
+❯ but set the resource front matter metadata to https://www.raid.org/           
+
+❯ set the front matter metadata for resource to https://ror.org                 
+
+❯ but no need to point out the front matter DOI inconsistency, both point to    
+  the same resource.                                                            
+
+❯ and set the front matter metadata for resource to https://ev.igsn.org/        
+
+❯ and include a citation for the fair principle                                 
+  https://www.go-fair.org/fair-principles/                                      
+
+❯ and include a citation for the care principles                                
+  https://www.gida-global.org/careprinciples                                    
+
+● Update(wiki/raid.md)
+  ⎿  Added 1 line
+      2  type: priority-pid
+      3  title: RAiD (Research Activity Identifier)
+      4  description: A persistent identifier for research activities and
+          projects; mentioned in the 2024 Strategy only via the ARDC's RA
+         iD Product Manager role on the Taskforce, not otherwise detailed
+          in this source.
+      5 +resource: https://www.raid.org/                                 
+      6  tags: [priority-pid, raid, research-activity-identifier]
+      7  timestamp: 2026-07-23
+      8  created: 2026-07-23
+
+● Update(wiki/ror.md)  ⎿  Added 1 line
+      2  type: priority-pid
+      3  title: ROR (Research Organization Registry)
+      4  description: A persistent identifier for research organisations;
+          not mentioned in the 2024 Strategy document, recorded here as a
+          stub pending a source that describes it.
+      5 +resource: https://ror.org                                       
+      6  tags: [priority-pid, ror, research-organization-registry]
+      7  timestamp: 2026-07-23
+      8  created: 2026-07-23
+
+● Update(wiki/igsn.md)
+  ⎿  Added 1 line
+      2  type: priority-pid
+      3  title: IGSN (International Generic Sample Number)
+      4  description: A persistent identifier for physical samples; not m
+         entioned in the 2024 Strategy document, recorded here as a stub 
+         pending a source that describes it.
+      5 +resource: https://ev.igsn.org/                                  
+      6  tags: [priority-pid, igsn, international-generic-sample-number]
+      7  timestamp: 2026-07-23
+      8  created: 2026-07-23
+
+● Update(wiki/fair-principles.md)
+  ⎿  Added 1 line
+      30  ## Citations
+      31  
+      32  - [1] [Australian National Persistent Identifier (PID) Strategy
+           2024](https://doi.org/10.5281/zenodo.10656276)
+      33 +- [2] [FAIR Principles](https://www.go-fair.org/fair-principles
+         +/)                                                             
+
+● Update(wiki/care-principles.md)
+  ⎿  Added 1 line
+      28  ## Citations
+      29  
+      30  - [1] [Australian National Persistent Identifier (PID) Strategy
+           2024](https://doi.org/10.5281/zenodo.10656276)
+      31 +- [2] [CARE Principles for Indigenous Data Governance](https://
+         +www.gida-global.org/careprinciples)                            
+
+● Update(wiki/doi.md)
+  ⎿  Added 1 line, removed 1 line
+      15  
+      16  ---
+      17  
+      18 -No content has been ingested about DOI as a PID scheme yet. The
+         - *Australian National PID Strategy 2024* itself is identified b
+         -y a DOI (its front matter prints 10.5281/zenodo.10656275, thoug
+         -h this wiki cites it via 10.5281/zenodo.10656276 per user direc
+         -tion — see [Australian National PID Strategy 2024](australian-n
+         -ational-pid-strategy-2024.md)) (source: australian-national-pid
+         --strategy-2024.pdf), and the *Incentives* cost-benefit report i
+         -t cites is also identified by DOI (10.5281/zenodo.7100578) (sou
+         -rce: australian-national-pid-strategy-2024.pdf) — but neither o
+         -f these is the Strategy discussing DOI as a priority PID concep
+         -t.                                                             
+      18 +No content has been ingested about DOI as a PID scheme yet. The
+         + *Australian National PID Strategy 2024* itself is identified b
+         +y a DOI (see [Australian National PID Strategy 2024](australian
+         +-national-pid-strategy-2024.md)) (source: australian-national-p
+         +id-strategy-2024.pdf), and the *Incentives* cost-benefit report
+         + it cites is also identified by DOI (10.5281/zenodo.7100578) (s
+         +ource: australian-national-pid-strategy-2024.pdf) — but neither
+         + of these is the Strategy discussing DOI as a priority PID conc
+         +ept.                                                           
+      19  
+      20  *Needs verification*: all substantive details about DOI (regist
+          ration agencies, resolution, relationship to other [priority PI
+          Ds](persistent-identifier.md)) should be added once a source de
+          scribing DOI directly is ingested.
+      21  
+
+● All updates applied. Now creating the summary page for the source document
+  itself.
+
+● Write(wiki/australian-national-pid-strategy-2024.md)
+  ⎿  Wrote 158 lines to wiki/australian-national-pid-strategy-2024.md
+       1 ---
+       3 title: Australian National Persistent Identifier (PID) Strategy 
+         2024
+          led by the ARDC to accelerate Australian research quality, effi
+         ciency and impact through universal use of connected persistent 
+       5 resource: https://doi.org/10.5281/zenodo.10656276
+       6 tags: [pid-strategy, ardc, national-strategy, persistent-identif
+       7 timestamp: 2026-07-23
+       8 created: 2026-07-23
+      10 # Australian National Persistent Identifier (PID) Strategy 2024
+     … +389 lines (ctrl+o to expand)
+
+● Let me remove that same discrepancy note from the summary page's content
+  transcript, per your instruction not to flag it.
+
+● Update(wiki/australian-national-pid-strategy-2024.md)
+  ⎿  User rejected update to wiki/australian-national-pid-strategy-2024.md
+
+✻ Cooked for 5m 10s
+
+❯ continue                                                                      
+
+● Write(wiki/index.md)
+  ⎿  Wrote 11 lines to wiki/index.md
+      1 * [Australian National Persistent Identifier (PID) Strategy 2024]
+        (australian-national-pid-strategy-2024.md) - A non-binding, stake
+        holder-driven national strategy led by the ARDC to accelerate Aus
+         use of connected persistent identifiers.
+      2 * [Persistent Identifier (PID)](persistent-identifier.md) - A uni
+        que, machine-readable, interoperable identifier that uniquely and
+         durably identifies a research entity, such as a person, organisa
+        tion, output, project, sample or instrument.
+        s national research data infrastructure organisation, enabled by 
+        NCRIS, which led d
+     … +32 lines (ctrl+o to expand)
+
+  Read 1 file (ctrl+o to expand)
+
+● Write(wiki/log.md)
+  ⎿  Wrote 13 lines to wiki/log.md
+       1 ## 2026-07-23
+       3 * **ingest** | [australian-national-pid-strategy-2024.md](austra
+         tent Identifier (PID) Strategy 2024
+         md) | Persistent Identifier (PID)
+         mons (ARDC)
+       6 * **create** | [orcid.md](orcid.md) | ORCID
+         tifier)
+         istry)
+         )
+         Sample Number)
+     … +13 lines (ctrl+o to expand)
+
+● The ingest is complete. Summary of what was created:
+
+  - raw/australian-national-pid-strategy-2024.pdf — the immutable source
+  document
+  - wiki/australian-national-pid-strategy-2024.md — summary page with full
+  transcript
+  - 10 concept pages: persistent-identifier.md, ardc.md, orcid.md, raid.md,
+  ror.md, doi.md, igsn.md, fair-principles.md, care-principles.md,
+  national-pid-strategy-roadmap.md — cross-linked to each other and the summary
+  page
+  - wiki/index.md — created (was empty) with all 11 pages listed
+  - wiki/log.md — created (was empty) with a dated ingest entry per file
+
+  Note the RAiD, ROR, DOI, and IGSN pages are intentionally thin stubs marked
+  "needs verification," since this Strategy document doesn't substantively
+  describe those schemes — they're placeholders pending a future source (e.g.
+  the MCDS standard or ARDC's own PID documentation).
+
+  Per the CLAUDE.md workflow, this conversation should now be exported to
+  conversations/. Would you like me to run /export with a date-time filename?
+
+✻ Sautéed for 29s
+
+❯ yes, export it                                                                
+
+● I don't have a tool that can invoke /export on my end — it's a Claude Code CLI
+  slash command you'd need to run yourself (I only have file read/write/bash
+  tools, not slash-command execution).
+
+  Could you run it directly? Based on CLAUDE.md's convention (filename = current
+  date-time), something like:
+
+  /export 2026-07-23-1500
+
+  (swap in the actual current time). That will save the transcript into the
+  conversations/ folder as instructed by the ingest workflow.
+
+✻ Worked for 27s
