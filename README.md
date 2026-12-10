@@ -14,7 +14,7 @@ Click here to get started **[Guide for MCDS and the Australian PID Strategy](./w
 Paste this to your AI coding assistant (Claude Code, Cursor, Codex, Gemini CLI, …):
 
 ```
-Here's a knowledge bundle: https://github.com/lylewinton/MCDS-ARDC-PIDs-OKF
+Here's a knowledge bundle: https://github.com/au-research/PIDs-MCDS-guide
 Read its README.md and set it up so I can search over it. Then tell me what's inside.
 ```
 
@@ -35,7 +35,7 @@ This repo is an [Open Knowledge Format (OKF)](https://github.com/GoogleCloudPlat
 Clone the repo into the current working directory:
 
 ```bash
-git clone https://github.com/lylewinton/MCDS-ARDC-PIDs-OKF
+git clone https://github.com/au-research/PIDs-MCDS-guide
 cd MCDS-ARDC-PIDs-OKF
 ```
 
