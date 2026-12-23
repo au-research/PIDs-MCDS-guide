@@ -1,3 +1,20 @@
+## 2026-12-23
+
+* **ingest** | [pid-product-manager-interview-2026-12-22.md](pid-product-manager-interview-2026-12-22.md) | PID Product Manager interview (22 December 2026)
+* **create** | [vendor-guidance-getting-started-with-pids.md](vendor-guidance-getting-started-with-pids.md) | Vendor Guidance: Getting Started with PIDs
+* **create** | [pid-community-forums-and-working-groups.md](pid-community-forums-and-working-groups.md) | PID Community Forums and Working Groups
+* **create** | [pids-beyond-the-five-priorities.md](pids-beyond-the-five-priorities.md) | PIDs Beyond the Five Priorities
+* **create** | [pid-system-integration-and-maturity.md](pid-system-integration-and-maturity.md) | PID System Integration and Maturity
+* **update** | [orcid.md](orcid.md) | ORCID
+* **update** | [raid.md](raid.md) | RAiD (Research Activity Identifier)
+* **update** | [ror.md](ror.md) | ROR (Research Organization Registry)
+* **update** | [doi.md](doi.md) | DOI (Digital Object Identifier)
+* **update** | [igsn.md](igsn.md) | IGSN (International Generic Sample Number)
+* **update** | [ardc.md](ardc.md) | Australian Research Data Commons (ARDC)
+* **update** | [persistent-identifier.md](persistent-identifier.md) | Persistent Identifier (PID)
+* **update** | [pid-information-system-implementation.md](pid-information-system-implementation.md) | PID Information System Implementation
+* **update** | [national-pid-strategy-roadmap.md](national-pid-strategy-roadmap.md) | National PID Strategy Roadmap
+
 ## 2026-12-10
 
 * **ingest** | [guide-for-mcds-and-the-australian-pid-strategy.md](guide-for-mcds-and-the-australian-pid-strategy.md) | Guide for MCDS and the Australian PID Strategy

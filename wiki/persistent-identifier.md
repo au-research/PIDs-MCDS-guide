@@ -3,7 +3,7 @@ type: concept
 title: Persistent Identifier (PID)
 description: A unique, machine-readable, interoperable identifier that uniquely and durably identifies a research entity, such as a person, organisation, output, project, sample or instrument.
 tags: [pid, persistent-identifier, research-infrastructure, fair, metadata]
-timestamp: 2026-12-10T18:00:00+11:00
+timestamp: 2026-12-23T12:00:00+11:00
 created: 2026-07-23
 aliases: [PID, PIDs, Persistent Identifier, Persistent Identifiers]
 ---
@@ -36,6 +36,11 @@ The [Australian National PID Strategy 2024](australian-national-pid-strategy-202
 - [MCDS Rich Linking](mcds-rich-linking.md)
 - [PID Information System Implementation](pid-information-system-implementation.md)
 - [Funder PID Requirements](funder-pid-requirements.md)
+- [Vendor Guidance: Getting Started with PIDs](vendor-guidance-getting-started-with-pids.md)
+- [PID System Integration and Maturity](pid-system-integration-and-maturity.md)
+- [PIDs Beyond the Five Priorities](pids-beyond-the-five-priorities.md)
+- [PID Community Forums and Working Groups](pid-community-forums-and-working-groups.md)
+- [PID Product Manager interview (22 December 2026)](pid-product-manager-interview-2026-12-22.md)
 
 ## Citations
 

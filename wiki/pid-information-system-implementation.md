@@ -3,7 +3,7 @@ type: concept
 title: PID Information System Implementation
 description: Advice from the MCDS guide for institutional information systems on sourcing, capturing, minting and maintaining PIDs, including the three source-of-truth scenarios.
 tags: [pid, implementation, information-systems, orcid, raid, doi, ror, institutions]
-timestamp: 2026-12-10T18:00:00+11:00
+timestamp: 2026-12-23T12:00:00+11:00
 created: 2026-12-10T18:00:00+11:00
 aliases: [PID implementation advice, PIDs Implementation Guide for Institutions]
 ---
@@ -65,6 +65,8 @@ Capturing an associated PID on core records can reduce manual data entry, increa
 - [MCDS Object-to-PID Mapping](mcds-pid-object-mapping.md)
 - [Funder PID Requirements](funder-pid-requirements.md)
 - [Persistent Identifier (PID)](persistent-identifier.md)
+- [PID System Integration and Maturity](pid-system-integration-and-maturity.md)
+- [Vendor Guidance: Getting Started with PIDs](vendor-guidance-getting-started-with-pids.md)
 
 ## Citations
 

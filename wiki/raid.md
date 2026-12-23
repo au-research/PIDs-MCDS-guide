@@ -4,7 +4,7 @@ title: RAiD (Research Activity Identifier)
 description: A persistent identifier for research activities and projects, acting as a correctable, evolving metadata record that links contributors, organisations, funding and outputs; held in MCDS researchProject objects.
 resource: https://www.raid.org/
 tags: [priority-pid, raid, research-activity-identifier, mcds]
-timestamp: 2026-12-10T18:00:00+11:00
+timestamp: 2026-12-23T12:00:00+11:00
 created: 2026-07-23
 aliases: [RAiD, RAiDs, Research Activity Identifier]
 ---
@@ -36,8 +36,18 @@ Systems should record a RAiD as the primary identifier for projects, read RAiD m
 
 The ARC will encourage Administering Organisations to mint a RAiD for ARC funded projects and will request them where available (source: Guide for MCDS and the Australian PID Strategy.md, quoting the ARC PID Action Plan). See [Funder PID Requirements](funder-pid-requirements.md).
 
+## Maturity and adoption advice
+
+The ARDC Product Manager for Persistent Identifier Services describes RAiD as the far end of the maturity model. Her advice is that organisations should not use RAiD until they use PIDs consistently and have systems lined up to pass them through. Once that is in place, a RAiD can collect the funder, grant, people, project details, data inputs and outputs, and research objects. She also called connectivity around funding a good lever for implementing RAiDs maturely (her opinion). See [PID System Integration and Maturity](pid-system-integration-and-maturity.md).
+
+ARDC provides a [RAiD service](https://ardc.edu.au/services/ardc-identifier-services/raid-research-activity-identifier-service/). The RAiD Implementers Interest Group (RIIGr) supports people implementing RAiD, and the RDA does not yet have a RAiD working group (the interviewee expects one). See [PID Community Forums and Working Groups](pid-community-forums-and-working-groups.md).
+
+(source: 2026-12-22 PID Product Manager interview.txt)
+
 ## Related pages
 
+- [PID System Integration and Maturity](pid-system-integration-and-maturity.md)
+- [PID Community Forums and Working Groups](pid-community-forums-and-working-groups.md)
 - [Persistent Identifier (PID)](persistent-identifier.md)
 - [ARDC](ardc.md)
 - [Australian National PID Strategy 2024](australian-national-pid-strategy-2024.md)
@@ -51,3 +61,5 @@ The ARC will encourage Administering Organisations to mint a RAiD for ARC funded
 - [1] [Guide for MCDS and the Australian PID Strategy](../raw/Guide%20for%20MCDS%20and%20the%20Australian%20PID%20Strategy.md)
 - [2] [Australian National Persistent Identifier (PID) Strategy 2024](https://doi.org/10.5281/zenodo.10656276) (mentions RAiD only through the ARDC RAiD Product Manager's Taskforce role, Dr Shawn Ross)
 - [3] [RAiD core metadata](https://metadata.raid.org/en/v1.6/core/core.html) (cited by the guide)
+- [4] [PID Product Manager interview (22 December 2026)](pid-product-manager-interview-2026-12-22.md)
+- [5] [ARDC RAiD Service](https://ardc.edu.au/services/ardc-identifier-services/raid-research-activity-identifier-service/)

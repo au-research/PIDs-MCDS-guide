@@ -1,0 +1,1392 @@
+ ▐▛███▛█   Claude Code v2.1.354
+▝▜██████▀  Sonnet 5.5 with medium effort · Claude Enterprise
+ ▝▝   ▝▝   /…/Projects/PIDs-MCDS-guide
+
+  ✉ You've got mail · a letter from the Claude Code team · /letter to open
+
+❯ Can you ingest the interview transcript in the file "2026-12-22 PID Product   
+  Manager interview.txt". Let me know if there's anything confusing in the      
+  transcript or that might need clarification. The interview probably doesn't   
+  contain many new concepts, but it should contain advice to be captured in the 
+  wiki and good external references (links at the end).                         
+
+● I'll start by reading the transcript and the wiki index.
+
+  Read 3 files, ran 2 shell commands (ctrl+o to expand)
+
+● Answered Claude's questions:
+  ⎿  · How much new concept structure should the ingest create beyond the 
+     summary page? → Option 1, create four focused concept pages, but in the 
+     title of the last one don't mention RAiD. It's OK to mention RAiD in the 
+     content.
+     · How should the interviewee be attributed in the wiki (the transcript 
+     names Siobhann McCafferty, and you call the role 'PID product manager')? → 
+     Option 1, but with Siobhann's title as "ARDC Product Manager for Persistent
+     Identifier Services"
+
+● Updated plan
+  ⎿  /plan to preview
+  ⎿  Rejected Claude's plan:
+     ╭─────────────────────────────────────────────────────────────────────────╮
+     │ Plan: ingest "2026-12-22 PID Product Manager interview.txt"             │
+     │                                                                         │
+     │ Context                                                                 │
+     │                                                                         │
+     │ The user asked for the interview transcript in raw/ to be ingested into │
+     │ the PIDs-MCDS wiki, following the CLAUDE.md ingest workflow. The        │
+     │ interview is between Lyle Winton and Siobhann McCafferty (ARDC Product  │
+     │ Manager for Persistent Identifier Services, per the user). It gives     │
+     │ advice for vendor developers getting started with the five Australian   │
+     │ priority PIDs, plus community forums and a list of external references. │
+     │ The user expects few new concepts, but wants the advice and the links   │
+     │ captured, and wants anything confusing flagged. Decisions made: create  │
+     │ four focused concept pages (the last one must not mention RAiD in its   │
+     │ title); attribute the interview by name and the job title above.        │
+     │                                                                         │
+     │ Step 2 of the workflow (discuss takeaways) is covered by the takeaways  │
+     │ and clarification list in the final message after execution, plus this  │
+     │ plan.                                                                   │
+     │                                                                         │
+     │ Files to create (all in wiki/, lowercase-hyphen names, formats per      │
+     │ CLAUDE.md)                                                              │
+     │                                                                         │
+     │ 1. pid-product-manager-interview-2026-12-22.md (type "summary page").   │
+     │    Opening paragraph ending "In summary, ...". Headlines, Things,       │
+     │    Citations, and Content with the full transcript copied at the end.   │
+     │    resource points to                                                   │
+     │    ../raw/2026-12-22%20PID%20Product%20Manager%20interview.txt.         │
+     │    Citation list includes all interview links, grouped (documents, ARDC │
+     │    service pages).                                                      │
+     │ 2. vendor-guidance-getting-started-with-pids.md (concept). Advice for   │
+     │    vendor developers, in order: read the PID strategy and its five      │
+     │    priorities; look at international and Australian use per PID;        │
+     │    instruments as the worked example (why and how identified, schemas,  │
+     │    bulk upload vs machine-to-machine vs manual); discipline profiles    │
+     │    (geophysics, astronomy, humanities and medical sensitive data);      │
+     │    ORCID via AAF login; ROR lookup or request facility; institutional   │
+     │    systems; linking to lab notebooks, instruments (calibration) and     │
+     │    storage with PIDs flowing through.                                   │
+     │ 3. pid-community-forums-and-working-groups.md (concept). RDA National   │
+     │    PID Strategy Group, PIDINST, research hardware and software groups,  │
+     │    forthcoming RAiD working group; i4iOz, RIIGr, ORCID support via AAF  │
+     │    and ARDC PID strategy support, CAUDIT and CAUL interest groups. Add  │
+     │    links only after verifying them.                                     │
+     │ 4. pids-beyond-the-five-priorities.md (concept). RRIDs, ARKs, linked    │
+     │    data community identifiers; Canada's "what PIDs you can use"         │
+     │    approach versus Australia's priority list ("bang for buck"); advice  │
+     │    to vendors selling internationally to build capacity for PIDs that   │
+     │    will come online.                                                    │
+     │ 5. pid-system-integration-and-maturity.md (concept, no "RAiD" in        │
+     │    title). Institutional system flow (research management, ethics,      │
+     │    library, storage, HPC), grants and funding as the hardest connection │
+     │    (for example ARC grant to institutional research management to       │
+     │    NCRIS facility services), RAiD as the far end of the maturity model, │
+     │    and funding connectivity as a lever.                                 │
+     │                                                                         │
+     │ Files to update                                                         │
+     │                                                                         │
+     │ - orcid.md: AAF login integration for collecting ORCID iDs and tokens;  │
+     │   AAF and ORCID sites as guides.                                        │
+     │ - raid.md: maturity-model positioning ("don't use RAiD until other      │
+     │   systems are in line"), funding as a lever, RIIGr, ARDC RAiD service   │
+     │   link.                                                                 │
+     │ - ror.md: platforms may need a ROR lookup or request facility for       │
+     │   institutions and facilities.                                          │
+     │ - doi.md: instrument DOIs and best-practice documents, bulk upload and  │
+     │   machine-to-machine capability, ARDC DataCite DOI service link.        │
+     │ - ardc.md: ARDC identifier services (DataCite DOI, IGSN, RAiD) service  │
+     │   pages and the product manager role.                                   │
+     │ - igsn.md: only the ARDC IGSN service link.                             │
+     │ - persistent-identifier.md, pid-information-system-implementation.md,   │
+     │   national-pid-strategy-roadmap.md: add related-page links to the new   │
+     │   pages (roadmap also gets the 2026 Action Plan, Benchmarking Toolkit,  │
+     │   Value Proposition, Implementation Guide and Capability & Maturity     │
+     │   Model links, once verified).                                          │
+     │ - wiki/index.md: add one line per new page (title and description from  │
+     │   YAML).                                                                │
+     │ - wiki/log.md: new ## 2026-12-23 section at the top (newest first) with │
+     │   ingest for the summary page, create for the four concept pages,       │
+     │   update for each edited page.                                          │
+     │                                                                         │
+     │ Never modify raw/. Do not read README.md. Use Australian English, no em │
+     │ dashes, active voice. Cite as "(source: 2026-12-22 PID Product Manager  │
+     │ interview.txt)". Mark any claim the transcript does not support as      │
+     │ needing verification.                                                   │
+     │                                                                         │
+     │ External link verification                                              │
+     │                                                                         │
+     │ Before citing, fetch each of the 11 links (WebFetch) to confirm they    │
+     │ resolve and match their labels. Only keep verified links in             │
+     │ concept-page citations; report any that fail. Known point to check: the │
+     │ existing wiki cites the 2024 Strategy as 10.5281/zenodo.10656276,       │
+     │ while the interview lists the "Australian National PID Action Plan      │
+     │ 2026" as 10.5281/zenodo.10656275. Confirm these are different records   │
+     │ (or a versioned pair) so the wiki does not conflate them. Also confirm  │
+     │ the nesting in the interview's link list (Policy under the Action Plan; │
+     │ Instruments best practice under the Capability & Maturity Model)        │
+     │ reflects real relationships rather than a formatting accident.          │
+     │                                                                         │
+     │ Points to raise with the user (confusing or needing clarification)      │
+     │                                                                         │
+     │ - Likely transcription errors: "orchids" (line 14) read as ORCIDs;      │
+     │   "RAIDs" read as RAiDs; "endpointers" (line 65) read as                │
+     │   "implementers"; "plain packaging" (line 26) unclear, possibly "plain  │
+     │   vanilla" baseline; "RIIGr" expansion (RAiD implementation group?)     │
+     │   unconfirmed; "i4iOz" spelling; "Siobhann" spelling.                   │
+     │ - Whether "five priority PIDs" in the interview refers to the 2024      │
+     │   Strategy list (ORCID, ROR, DOI, RAiD, IGSN) and the "PID Action Plan  │
+     │   2026" is a newer document than the Strategy.                          │
+     │ - Whether the interviewee's role should be recorded in the wiki as the  │
+     │   user-supplied title (assumed yes).                                    │
+     │ - Statements stated as opinion by the interviewee (for example "funding │
+     │   is a good lever"; "you can't use RAiD until other systems are lined   │
+     │   up") will be labelled as the interviewee's advice, not established    │
+     │   fact.                                                                 │
+     │ - Line 41 mentions a list of links dumped into chat that is not in the  │
+     │   transcript; the list at the end of the file is assumed to be it.      │
+     │                                                                         │
+     │ Verification                                                            │
+     │                                                                         │
+     │ - grep that every new wiki file has valid YAML frontmatter fields per   │
+     │   its page type and that no file contains an em dash.                   │
+     │ - Check every relative link in new and edited pages resolves to an      │
+     │   existing file.                                                        │
+     │ - Confirm wiki/index.md lists all 5 new pages and the log is            │
+     │   newest-first.                                                         │
+     │ - git status shows only wiki/ changes (and no change in raw/).          │
+     │ - At the end, prompt the user to run /export to save the conversation   │
+     │   to conversations/ with a date-time filename (the model cannot run     │
+     │   /export itself).                                                      │
+     ╰─────────────────────────────────────────────────────────────────────────╯
+
+● Updated plan
+  ⎿  /plan to preview
+
+● Updated plan
+  ⎿  /plan to preview
+  ⎿  Rejected Claude's plan:
+     ╭─────────────────────────────────────────────────────────────────────────╮
+     │ Plan: ingest "2026-12-22 PID Product Manager interview.txt"             │
+     │                                                                         │
+     │ Context                                                                 │
+     │                                                                         │
+     │ The user asked for the interview transcript in raw/ to be ingested into │
+     │ the PIDs-MCDS wiki, following the CLAUDE.md ingest workflow. The        │
+     │ interview is between Lyle Winton and Siobhann McCafferty (ARDC Product  │
+     │ Manager for Persistent Identifier Services, per the user). It gives     │
+     │ advice for vendor developers getting started with the five Australian   │
+     │ priority PIDs, plus community forums and a list of external references. │
+     │ The user expects few new concepts, but wants the advice and the links   │
+     │ captured, and wants anything confusing flagged. Decisions made: create  │
+     │ four focused concept pages (the last one must not mention RAiD in its   │
+     │ title); attribute the interview by name and the job title above.        │
+     │                                                                         │
+     │ Step 2 of the workflow (discuss takeaways) is covered by the takeaways  │
+     │ and clarification list in the final message after execution, plus this  │
+     │ plan.                                                                   │
+     │                                                                         │
+     │ Files to create (all in wiki/, lowercase-hyphen names, formats per      │
+     │ CLAUDE.md)                                                              │
+     │                                                                         │
+     │ 1. pid-product-manager-interview-2026-12-22.md (type "summary page").   │
+     │    Opening paragraph ending "In summary, ...". Headlines, Things,       │
+     │    Citations, and Content with the full transcript copied at the end.   │
+     │    resource points to                                                   │
+     │    ../raw/2026-12-22%20PID%20Product%20Manager%20interview.txt.         │
+     │    Citation list includes all interview links, grouped (documents, ARDC │
+     │    service pages).                                                      │
+     │ 2. vendor-guidance-getting-started-with-pids.md (concept). Advice for   │
+     │    vendor developers, in order: read the PID strategy and its five      │
+     │    priorities; look at international and Australian use per PID;        │
+     │    instruments as the worked example (why and how identified, schemas,  │
+     │    bulk upload vs machine-to-machine vs manual); discipline profiles    │
+     │    (geophysics, astronomy, humanities and medical sensitive data);      │
+     │    ORCID via AAF login; ROR lookup or request facility; institutional   │
+     │    systems; linking to lab notebooks, instruments (calibration) and     │
+     │    storage with PIDs flowing through.                                   │
+     │ 3. pid-community-forums-and-working-groups.md (concept). RDA National   │
+     │    PID Strategy Group, PIDINST, research hardware and software groups,  │
+     │    forthcoming RAiD working group; i4iOz, RIIGr, ORCID support via AAF  │
+     │    and ARDC PID strategy support, CAUDIT and CAUL interest groups. Add  │
+     │    links only after verifying them.                                     │
+     │ 4. pids-beyond-the-five-priorities.md (concept). RRIDs, ARKs, linked    │
+     │    data community identifiers; Canada's "what PIDs you can use"         │
+     │    approach versus Australia's priority list ("bang for buck"); advice  │
+     │    to vendors selling internationally to build capacity for PIDs that   │
+     │    will come online.                                                    │
+     │ 5. pid-system-integration-and-maturity.md (concept, no "RAiD" in        │
+     │    title). Institutional system flow (research management, ethics,      │
+     │    library, storage, HPC), grants and funding as the hardest connection │
+     │    (for example ARC grant to institutional research management to       │
+     │    NCRIS facility services), RAiD as the far end of the maturity model, │
+     │    and funding connectivity as a lever.                                 │
+     │                                                                         │
+     │ Files to update                                                         │
+     │                                                                         │
+     │ - orcid.md: AAF login integration for collecting ORCID iDs and tokens;  │
+     │   AAF and ORCID sites as guides.                                        │
+     │ - raid.md: maturity-model positioning ("don't use RAiD until other      │
+     │   systems are in line"), funding as a lever, RIIGr, ARDC RAiD service   │
+     │   link.                                                                 │
+     │ - ror.md: platforms may need a ROR lookup or request facility for       │
+     │   institutions and facilities.                                          │
+     │ - doi.md: instrument DOIs and best-practice documents, bulk upload and  │
+     │   machine-to-machine capability, ARDC DataCite DOI service link.        │
+     │ - ardc.md: ARDC identifier services (DataCite DOI, IGSN, RAiD) service  │
+     │   pages and the product manager role.                                   │
+     │ - igsn.md: only the ARDC IGSN service link.                             │
+     │ - persistent-identifier.md, pid-information-system-implementation.md,   │
+     │   national-pid-strategy-roadmap.md: add related-page links to the new   │
+     │   pages (roadmap also gets the 2026 Action Plan, Benchmarking Toolkit,  │
+     │   Value Proposition, Implementation Guide and Capability & Maturity     │
+     │   Model links, once verified).                                          │
+     │ - wiki/index.md: add one line per new page (title and description from  │
+     │   YAML).                                                                │
+     │ - wiki/log.md: new ## 2026-12-23 section at the top (newest first) with │
+     │   ingest for the summary page, create for the four concept pages,       │
+     │   update for each edited page.                                          │
+     │                                                                         │
+     │ Never modify raw/. Do not read README.md. Use Australian English, no em │
+     │ dashes, active voice. Cite as "(source: 2026-12-22 PID Product Manager  │
+     │ interview.txt)". Mark any claim the transcript does not support as      │
+     │ needing verification.                                                   │
+     │                                                                         │
+     │ External link verification                                              │
+     │                                                                         │
+     │ Before citing, fetch each of the 11 links (WebFetch) to confirm they    │
+     │ resolve and match their labels. Only keep verified links in             │
+     │ concept-page citations; report any that fail. User decisions:           │
+     │ 10.5281/zenodo.10656276 (cited in the wiki) and 10.5281/zenodo.10656275 │
+     │ (interview) are versions of the same Strategy/Action Plan document, so  │
+     │ record them as versions, not separate documents. Ignore the nesting in  │
+     │ the interview's link list (treat it as a flat list). Edits are          │
+     │ approved manually by the user, one at a time.                           │
+     │                                                                         │
+     │ Points to raise with the user (confusing or needing clarification)      │
+     │                                                                         │
+     │ - Likely transcription errors: "orchids" (line 14) read as ORCIDs;      │
+     │   "RAIDs" read as RAiDs; "endpointers" (line 65) read as                │
+     │   "implementers"; "plain packaging" (line 26) unclear, possibly "plain  │
+     │   vanilla" baseline; "RIIGr" expansion (RAiD implementation group?)     │
+     │   unconfirmed; "i4iOz" spelling; "Siobhann" spelling.                   │
+     │ - Whether "five priority PIDs" in the interview refers to the 2024      │
+     │   Strategy list (ORCID, ROR, DOI, RAiD, IGSN); the Action Plan 2026 is  │
+     │   a version of the Strategy document (user confirmed).                  │
+     │ - Whether the interviewee's role should be recorded in the wiki as the  │
+     │   user-supplied title (assumed yes).                                    │
+     │ - Statements stated as opinion by the interviewee (for example "funding │
+     │   is a good lever"; "you can't use RAiD until other systems are lined   │
+     │   up") will be labelled as the interviewee's advice, not established    │
+     │   fact.                                                                 │
+     │ - Line 41 mentions a list of links dumped into chat that is not in the  │
+     │   transcript; the list at the end of the file is assumed to be it.      │
+     │                                                                         │
+     │ Verification                                                            │
+     │                                                                         │
+     │ - grep that every new wiki file has valid YAML frontmatter fields per   │
+     │   its page type and that no file contains an em dash.                   │
+     │ - Check every relative link in new and edited pages resolves to an      │
+     │   existing file.                                                        │
+     │ - Confirm wiki/index.md lists all 5 new pages and the log is            │
+     │   newest-first.                                                         │
+     │ - git status shows only wiki/ changes (and no change in raw/).          │
+     │ - At the end, prompt the user to run /export to save the conversation   │
+     │   to conversations/ with a date-time filename (the model cannot run     │
+     │   /export itself).                                                      │
+     ╰─────────────────────────────────────────────────────────────────────────╯
+
+● Updated plan
+  ⎿  /plan to preview
+
+● Approved Claude's plan
+  ⎿  Plan saved to: ~/.claude/plans/can-you-ingest-the-hashed-shamir.md · /plan 
+     to edit
+     Plan: ingest "2026-12-22 PID Product Manager interview.txt"
+
+     Context
+
+     The user asked for the interview transcript in raw/ to be ingested into the
+     PIDs-MCDS wiki, following the CLAUDE.md ingest workflow. The interview is
+     between Lyle Winton and Siobhann McCafferty (ARDC Product Manager for
+     Persistent Identifier Services, per the user). It gives advice for vendor
+     developers getting started with the five Australian priority PIDs, plus
+     community forums and a list of external references. The user expects few
+     new concepts, but wants the advice and the links captured, and wants
+     anything confusing flagged. Decisions made: create four focused concept
+     pages (the last one must not mention RAiD in its title); attribute the
+     interview by name and the job title above.
+
+     Step 2 of the workflow (discuss takeaways) is covered by the takeaways and
+     clarification list in the final message after execution, plus this plan.
+
+     Files to create (all in wiki/, lowercase-hyphen names, formats per 
+     CLAUDE.md)
+
+     1. pid-product-manager-interview-2026-12-22.md (type "summary page").
+        Opening paragraph ending "In summary, ...". Headlines, Things,
+        Citations, and Content with the full transcript copied at the end.
+        resource points to
+        ../raw/2026-12-22%20PID%20Product%20Manager%20interview.txt. Citation
+        list includes all interview links, grouped (documents, ARDC service
+        pages).
+     2. vendor-guidance-getting-started-with-pids.md (concept). Advice for
+        vendor developers, in order: read the PID strategy and its five
+        priorities; look at international and Australian use per PID;
+        instruments as the worked example (why and how identified, schemas, bulk
+        upload vs machine-to-machine vs manual); discipline profiles
+        (geophysics, astronomy, humanities and medical sensitive data); ORCID
+        via AAF login; ROR lookup or request facility; institutional systems;
+        linking to lab notebooks, instruments (calibration) and storage with
+        PIDs flowing through.
+     3. pid-community-forums-and-working-groups.md (concept). RDA National PID
+        Strategy Group, PIDINST, research hardware and software groups,
+        forthcoming RAiD working group; i4iOz, RIIGr, ORCID support via AAF and
+        ARDC PID strategy support, CAUDIT and CAUL interest groups. Add links
+        only after verifying them.
+     4. pids-beyond-the-five-priorities.md (concept). RRIDs, ARKs, linked data
+        community identifiers; Canada's "what PIDs you can use" approach versus
+        Australia's priority list ("bang for buck"); advice to vendors selling
+        internationally to build capacity for PIDs that will come online.
+     5. pid-system-integration-and-maturity.md (concept, no "RAiD" in title).
+        Institutional system flow (research management, ethics, library,
+        storage, HPC), grants and funding as the hardest connection (for example
+        ARC grant to institutional research management to NCRIS facility
+        services), RAiD as the far end of the maturity model, and funding
+        connectivity as a lever.
+
+     Files to update
+
+     - orcid.md: AAF login integration for collecting ORCID iDs and tokens; AAF
+       and ORCID sites as guides.
+     - raid.md: maturity-model positioning ("don't use RAiD until other systems
+       are in line"), funding as a lever, RIIGr, ARDC RAiD service link.
+     - ror.md: platforms may need a ROR lookup or request facility for
+       institutions and facilities.
+     - doi.md: instrument DOIs and best-practice documents, bulk upload and
+       machine-to-machine capability, ARDC DataCite DOI service link.
+     - ardc.md: ARDC identifier services (DataCite DOI, IGSN, RAiD) service
+       pages and the product manager role.
+     - igsn.md: only the ARDC IGSN service link.
+     - persistent-identifier.md, pid-information-system-implementation.md,
+       national-pid-strategy-roadmap.md: add related-page links to the new pages
+       (roadmap also gets the 2026 Action Plan, Benchmarking Toolkit, Value
+       Proposition, Implementation Guide and Capability & Maturity Model links,
+       once verified).
+     - wiki/index.md: add one line per new page (title and description from
+       YAML).
+     - wiki/log.md: new ## 2026-12-23 section at the top (newest first) with
+       ingest for the summary page, create for the four concept pages, update
+       for each edited page.
+
+     Never modify raw/. Do not read README.md. Use Australian English, no em
+     dashes, active voice. Cite as "(source: 2026-12-22 PID Product Manager
+     interview.txt)". Mark any claim the transcript does not support as needing
+     verification.
+
+     External link verification
+
+     Before citing, fetch each of the 11 links (WebFetch) to confirm they
+     resolve and match their labels. Only keep verified links in concept-page
+     citations; report any that fail. User decisions: 10.5281/zenodo.10656276
+     (cited in the wiki) and 10.5281/zenodo.10656275 (interview) are versions of
+     the same Strategy/Action Plan document, so record them as versions, not
+     separate documents. Ignore the nesting in the interview's link list (treat
+     it as a flat list). Edits are approved manually by the user, one at a time.
+
+     Clarifications resolved by the user
+
+     - "orchids" and "endpointers" were typos, already corrected in the source
+       (the file now differs from what I read; re-read it at execution). RIIGr =
+       RAiD Implementers Interest Group. i4iOz (spelling correct) = Identifiers
+       for Instruments in Australia. "Siobhann McCafferty" is the correct
+       spelling. The five priority PIDs are the 2024 Strategy list. Record the
+       interviewee's role as supplied. Label opinions as the interviewee's
+       advice. The link list at the end of the file is the one referred to at
+       line 41.
+
+     Still to raise in the final message
+
+     - "plain packaging" (line 26) is unclear, possibly "plain vanilla"
+       baseline; wording will be kept neutral ("a baseline profile, then
+       discipline-specific profiles") and flagged.
+     - "RAIDs" read as RAiDs.
+
+     Verification
+
+     - grep that every new wiki file has valid YAML frontmatter fields per its
+       page type and that no file contains an em dash.
+     - Check every relative link in new and edited pages resolves to an existing
+       file.
+     - Confirm wiki/index.md lists all 5 new pages and the log is newest-first.
+     - git status shows only wiki/ changes (and no change in raw/).
+     - At the end, prompt the user to run /export to save the conversation to
+       conversations/ with a date-time filename (the model cannot run /export
+       itself).
+
+● Plan approved. I'll re-read the corrected source and fetch the links to verify
+  them.
+
+  Read 1 file (ctrl+o to expand)
+
+● web-fetch(Verify interview reference links)
+  ⎿  1 of 11 pages not fetched (ctrl+o to expand)
+
+● The links are checked. I'll now write the summary page, with the transcript
+  appended from the source file so it is copied exactly.
+
+● Write(wiki/pid-product-manager-interview-2026-12-22.md)
+  ⎿  Wrote 66 lines to wiki/pid-product-manager-interview-2026-12-22.md
+       1 ---
+       2 type: "summary page"
+       3 title: PID Product Manager interview (22 December 2026)
+       4 description: An interview with Siobhann McCafferty, ARDC Product
+          Manager for Persistent Identifier Services, giving advice to ve
+         ndor developers on getting started with the Australian priority
+         PIDs, plus community forums and reference documents.
+       5 resource: ../raw/2026-12-22%20PID%20Product%20Manager%20intervie
+         w.txt
+       6 tags: [interview, vendors, implementation, priority-pids, commun
+     … +61 lines (~7 KB) (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Now the four concept pages.
+
+● Write(wiki/vendor-guidance-getting-started-with-pids.md)
+  ⎿  Wrote 76 lines to wiki/vendor-guidance-getting-started-with-pids.md
+       1 ---
+       2 type: guidance
+       3 title: "Vendor Guidance: Getting Started with PIDs"
+       4 description: Advice from the ARDC Product Manager for Persistent
+          Identifier Services on how a vendor developer should begin supp
+         orting the five Australian priority PIDs in a product.
+       5 tags: [vendors, implementation, priority-pids, guidance, intervi
+         ew]
+       6 timestamp: 2026-12-23T12:00:00+11:00
+       7 created: 2026-12-23T12:00:00+11:00
+     … +69 lines (ctrl+o to expand)
+
+● Write(wiki/pid-community-forums-and-working-groups.md)
+  ⎿  Wrote 44 lines to wiki/pid-community-forums-and-working-groups.md
+       1 ---
+       2 type: community
+       3 title: PID Community Forums and Working Groups
+       4 description: International and Australian communities, working g
+         roups and interest groups that support people implementing PIDs,
+          as named by the ARDC Product Manager for Persistent Identifier
+         Services.
+       5 tags: [community, working-groups, rda, instruments, raid, orcid,
+          caudit, caul]
+       6 timestamp: 2026-12-23T12:00:00+11:00
+     … +38 lines (ctrl+o to expand)
+
+● Write(wiki/pids-beyond-the-five-priorities.md)
+  ⎿  Wrote 45 lines to wiki/pids-beyond-the-five-priorities.md
+       1 ---
+       2 type: concept
+       3 title: PIDs Beyond the Five Priorities
+       4 description: Why identifiers such as RRIDs and ARKs sit outside
+         the Australian priority list, how Canada's approach differs, and
+          why vendors should still build capacity for them.
+       5 tags: [priority-pids, rrid, ark, canada, vendors, interview]
+       6 timestamp: 2026-12-23T12:00:00+11:00
+       7 created: 2026-12-23T12:00:00+11:00
+       8 aliases: [other PIDs, non-priority PIDs, RRID, ARK]
+     … +37 lines (ctrl+o to expand)
+
+● Write(wiki/pid-system-integration-and-maturity.md)
+  ⎿  Wrote 60 lines to wiki/pid-system-integration-and-maturity.md
+       1 ---
+       2 type: concept
+       3 title: PID System Integration and Maturity
+       4 description: Advice that PIDs should flow between institutional
+         and facility systems, that grants and funding are the hardest co
+         nnection, and that the most mature stage links everything throug
+         h a project-level identifier.
+       5 tags: [integration, maturity, institutions, funding, raid, inter
+         view]
+       6 timestamp: 2026-12-23T12:00:00+11:00
+     … +54 lines (ctrl+o to expand)
+
+❯ but include this link for i4iOz https://sites.google.com/ardc.edu.au/i4ioz    
+  and this link for ORCID support                                               
+  https://aaf.edu.au/services/australian-orcid-consortium/                      
+
+❯ and include this link https://www.crkn-rcdr.ca/en/national-pid-strategy to    
+  the Canadian PID Strategy                                                     
+❯ but to clarify the example chain is not meant to be a chain, just examples.   
+  And ethics doesn't specifically connected to the library, research management 
+  and outputs connect to the library.                                           
+
+● Update(wiki/pid-community-forums-and-working-groups.md)
+  ⎿  Added 1 line, removed 1 line
+      15 
+      16  ---
+      17 
+      18 -The following list comes from the interview (source: 2026-12-22
+         - PID Product Manager interview.txt). The interviewee named the 
+         -groups but gave no links, so no web addresses are listed for th
+         -em here.                                                       
+      18 +The following list comes from the interview (source: 2026-12-22
+         + PID Product Manager interview.txt). The interviewee named the 
+         +groups; web addresses for i4iOz and ORCID support were supplied
+         + separately by Lyle Winton and have not been independently chec
+         +ked.                                                           
+      19 
+      20  ## International
+      21 
+
+● Update(wiki/pid-community-forums-and-working-groups.md)
+  ⎿  Added 1 line, removed 1 line
+      26 
+      27  ## Australia
+      28 
+      29 -- **i4iOz (Identifiers for Instruments in Australia)**: works o
+         -n instrument PIDs and has substantial documentation. Its best p
+         -ractice guide for instruments is listed in the [interview summa
+         -ry](pid-product-manager-interview-2026-12-22.md) (citation 7). 
+      29 +- **[i4iOz (Identifiers for Instruments in Australia)](https://
+         +sites.google.com/ardc.edu.au/i4ioz)**: works on instrument PIDs
+         + and has substantial documentation. Its best practice guide for
+         + instruments is listed in the [interview summary](pid-product-m
+         +anager-interview-2026-12-22.md) (citation 7).                  
+      30  - **RIIGr (RAiD Implementers Interest Group)**: focused on peop
+          le doing RAiD implementation work.
+      31  - **ORCID community support**: provided through AAF and through
+           the PID strategy support. The interviewee described the latter
+           as a kind of community at a more management level. See [ORCID]
+          (orcid.md).
+      32  - **CAUDIT and CAUL**: the interviewee counts these as communit
+          y support because their interest groups include people working
+          on PID topics.
+
+● Update(wiki/pid-community-forums-and-working-groups.md)
+  ⎿  Added 1 line, removed 1 line
+      28 
+      29  - **[i4iOz (Identifiers for Instruments in Australia)](https://
+          sites.google.com/ardc.edu.au/i4ioz)**: works on instrument PIDs
+           and has substantial documentation. Its best practice guide for
+           instruments is listed in the [interview summary](pid-product-m
+          anager-interview-2026-12-22.md) (citation 7).
+      30  - **RIIGr (RAiD Implementers Interest Group)**: focused on peop
+          le doing RAiD implementation work.
+      31 -- **ORCID community support**: provided through AAF and through
+         - the PID strategy support. The interviewee described the latter
+         - as a kind of community at a more management level. See [ORCID]
+         -(orcid.md).                                                    
+      31 +- **ORCID community support**: provided through AAF (see the [A
+         +ustralian ORCID Consortium](https://aaf.edu.au/services/austral
+         +ian-orcid-consortium/)) and through the PID strategy support. T
+         +he interviewee described the latter as a kind of community at a
+         + more management level. See [ORCID](orcid.md).                 
+      32  - **CAUDIT and CAUL**: the interviewee counts these as communit
+          y support because their interest groups include people working
+          on PID topics.
+      33 
+      34  ## Related pages
+
+● Update(wiki/pid-community-forums-and-working-groups.md)
+  ⎿  Added 2 lines
+      41  ## Citations
+      42 
+      43  - [1] [2026-12-22 PID Product Manager interview.txt](../raw/202
+          6-12-22%20PID%20Product%20Manager%20interview.txt)
+      44 +- [3] [i4iOz community site](https://sites.google.com/ardc.edu.
+         +au/i4ioz) (link supplied by Lyle Winton)                       
+      45 +- [4] [Australian ORCID Consortium (AAF)](https://aaf.edu.au/se
+         +rvices/australian-orcid-consortium/) (link supplied by Lyle Win
+         +ton)                                                           
+      46  - [2] [Best Practices: PIDs for Instruments (Version 2.0)](http
+          s://doi.org/10.5281/zenodo.19843233) (developed by the Identifi
+          ers for Instruments in Australasia Community of Practice, as sh
+          own on the Zenodo record)
+
+● Update(wiki/pids-beyond-the-five-priorities.md)
+  ⎿  Added 1 line, removed 1 line
+      28 
+      29  Canada does not have a priority PID list. It keeps a list of wh
+          ich PIDs can be used for which purposes, and adds to it as an i
+          dentifier becomes more part of the scholarly community (the int
+          erviewee said "mainstream" was perhaps not the right word). The
+           interviewer suggested that vendors selling internationally mig
+          ht look at the Canadian list, and the interviewee agreed, becau
+          se those identifiers will come online and products should have
+          the capacity built in.
+      30 
+      31 -I have not verified the Canadian list itself, and the interview
+         - gives no link to it. Treat its details as needing verification
+         -.                                                              
+      31 +Lyle Winton supplied a link to the Canadian [National PID Strat
+         +egy](https://www.crkn-rcdr.ca/en/national-pid-strategy) (Canadi
+         +an Research Knowledge Network). I have not fetched or checked i
+         +ts content, so the description of Canada's approach above rests
+         + only on the interview and needs verification against that page
+         +.                                                              
+      32 
+      33  ## Implication for vendors
+      34 
+
+● Update(wiki/pids-beyond-the-five-priorities.md)
+  ⎿  Added 1 line
+      43  ## Citations
+      44 
+      45  - [1] [2026-12-22 PID Product Manager interview.txt](../raw/202
+          6-12-22%20PID%20Product%20Manager%20interview.txt)
+      46 +- [2] [National PID Strategy (Canada), CRKN](https://www.crkn-r
+         +cdr.ca/en/national-pid-strategy) (link supplied by Lyle Winton;
+         + not checked)                                                  
+
+● Update(wiki/pid-system-integration-and-maturity.md)
+  ⎿  Added 3 lines, removed 4 lines
+      19 
+      20  ## Where PIDs should flow
+      21 
+      22 -Institutional integration covers both system-to-system connecti
+         -on and collecting the right information. The interviewee's exam
+         -ple chain is:                                                  
+      22 +Institutional integration covers both system-to-system connecti
+         +on and collecting the right information. The interviewee gave t
+         +hese examples of systems that need connecting (they are example
+         +s, not a fixed chain):                                         
+      23 
+      24 -- Research management connects to ethics.                      
+      25 -- Ethics connects to the library, which often holds publication
+         -s and sometimes storage for datasets.                          
+      26 -- These connect to high performance computing (HPC), where time
+         -, inputs and outputs are recorded.                             
+      24 +- Research management, ethics, and the library. The library oft
+         +en holds publications and sometimes storage for datasets, and r
+         +esearch management and research outputs connect to it.         
+      25 +- High performance computing (HPC), where time, inputs and outp
+         +uts are recorded.                                              
+      26 
+      27  PIDs should flow through all of these, but often the systems ar
+          e not connected. Products should also link to lab notebooks, in
+          struments and data storage (see [Vendor Guidance: Getting Start
+          ed with PIDs](vendor-guidance-getting-started-with-pids.md)). F
+          or how an information system should source and maintain PIDs, s
+          ee [PID Information System Implementation](pid-information-syst
+          em-implementation.md).
+      28 
+
+  Read 8 files (ctrl+o to expand)
+
+● Update(wiki/orcid.md)
+  ⎿  Added 6 lines
+      33 
+      34  Collect only authenticated or verified ORCIDs, never manually e
+          ntered ones, use ORCID metadata to populate local records, and
+          write verified information back to ORCID profiles (source: Guid
+          e for MCDS and the Australian PID Strategy.md). See [PID Inform
+          ation System Implementation](pid-information-system-implementat
+          ion.md). The ARC and NHMRC require or plan to require ORCIDs fo
+          r grant personnel. See [Funder PID Requirements](funder-pid-req
+          uirements.md).
+      35 
+      36 +## Advice for vendors: AAF login                               
+      37 +                                                               
+      38 +The ARDC Product Manager for Persistent Identifier Services adv
+         +ises vendor developers to examine how authorisation and identit
+         +y work in Australia and to consider integrating with AAF (Austr
+         +alian Access Federation) login, collecting the appropriate toke
+         +ns and ORCID iDs through it. The AAF and ORCID websites hold te
+         +chnical guidance, and AAF runs the [Australian ORCID Consortium
+         +](https://aaf.edu.au/services/australian-orcid-consortium/) (so
+         +urce: 2026-12-22 PID Product Manager interview.txt). See [Vendo
+         +r Guidance: Getting Started with PIDs](vendor-guidance-getting-
+         +started-with-pids.md) and [PID Community Forums and Working Gro
+         +ups](pid-community-forums-and-working-groups.md).              
+      39 +                                                               
+      40  ## Related pages
+      41 
+      42 +- [Vendor Guidance: Getting Started with PIDs](vendor-guidance-
+         +getting-started-with-pids.md)                                  
+      43 +- [PID Community Forums and Working Groups](pid-community-forum
+         +s-and-working-groups.md)                                       
+      44  - [Persistent Identifier (PID)](persistent-identifier.md)
+      45  - [Australian National PID Strategy 2024](australian-national-p
+          id-strategy-2024.md)
+      46  - [ARDC](ardc.md)
+
+● Update(wiki/orcid.md)
+  ⎿  Added 2 lines
+      55  - [1] [Australian National Persistent Identifier (PID) Strategy
+           2024](https://doi.org/10.5281/zenodo.10656276)
+      56  - [2] [Guide for MCDS and the Australian PID Strategy](../raw/G
+          uide%20for%20MCDS%20and%20the%20Australian%20PID%20Strategy.md)
+      57  - [3] [ORCID record documentation](https://info.orcid.org/docum
+          entation/integration-guide/orcid-record/) (cited by the guide)
+      58 +- [4] [PID Product Manager interview (22 December 2026)](pid-pr
+         +oduct-manager-interview-2026-12-22.md)                         
+      59 +- [5] [Australian ORCID Consortium (AAF)](https://aaf.edu.au/se
+         +rvices/australian-orcid-consortium/) (link supplied by Lyle Win
+         +ton)                                                           
+
+● Update(wiki/orcid.md)
+  ⎿  Added 1 line, removed 1 line
+       4  description: A persistent identifier for researchers that recor
+          ds their track record and verified affiliations, adopted nation
+          ally in Australia through the Australian ORCID Consortium and h
+          eld in MCDS person, student, graduate and staff objects.
+       5  resource: https://orcid.org
+       6  tags: [priority-pid, orcid, researcher-identifier, mcds]
+       7 -timestamp: 2026-12-10T18:00:00+11:00                           
+       7 +timestamp: 2026-12-23T12:00:00+11:00                           
+       8  created: 2026-07-23
+       9  aliases: [ORCID, ORCID iD, Open Researcher and Contributor ID]
+      10  ---
+
+● Update(wiki/raid.md)
+  ⎿  Added 10 lines
+      36 
+      37  The ARC will encourage Administering Organisations to mint a RA
+          iD for ARC funded projects and will request them where availabl
+          e (source: Guide for MCDS and the Australian PID Strategy.md, q
+          uoting the ARC PID Action Plan). See [Funder PID Requirements](
+          funder-pid-requirements.md).
+      38 
+      39 +## Maturity and adoption advice                                
+      40 +                                                               
+      41 +The ARDC Product Manager for Persistent Identifier Services des
+         +cribes RAiD as the far end of the maturity model. Her advice is
+         + that organisations should not use RAiD until they use PIDs con
+         +sistently and have systems lined up to pass them through. Once 
+         +that is in place, a RAiD can collect the funder, grant, people,
+         + project details, data inputs and outputs, and research objects
+         +. She also called connectivity around funding a good lever for 
+         +implementing RAiDs maturely (her opinion). See [PID System Inte
+         +gration and Maturity](pid-system-integration-and-maturity.md). 
+      42 +                                                               
+      43 +ARDC provides a [RAiD service](https://ardc.edu.au/services/ard
+         +c-identifier-services/raid-research-activity-identifier-service
+         +/). The RAiD Implementers Interest Group (RIIGr) supports peopl
+         +e implementing RAiD, and the RDA does not yet have a RAiD worki
+         +ng group (the interviewee expects one). See [PID Community Foru
+         +ms and Working Groups](pid-community-forums-and-working-groups.
+         +md).                                                           
+      44 +                                                               
+      45 +(source: 2026-12-22 PID Product Manager interview.txt)         
+      46 +                                                               
+      47  ## Related pages
+      48 
+      49 +- [PID System Integration and Maturity](pid-system-integration-
+         +and-maturity.md)                                               
+      50 +- [PID Community Forums and Working Groups](pid-community-forum
+         +s-and-working-groups.md)                                       
+      51  - [Persistent Identifier (PID)](persistent-identifier.md)
+      52  - [ARDC](ardc.md)
+      53  - [Australian National PID Strategy 2024](australian-national-p
+          id-strategy-2024.md)
+
+● Update(wiki/raid.md)
+  ⎿  Added 2 lines
+      61  - [1] [Guide for MCDS and the Australian PID Strategy](../raw/G
+          uide%20for%20MCDS%20and%20the%20Australian%20PID%20Strategy.md)
+      62  - [2] [Australian National Persistent Identifier (PID) Strategy
+           2024](https://doi.org/10.5281/zenodo.10656276) (mentions RAiD
+          only through the ARDC RAiD Product Manager's Taskforce role, Dr
+           Shawn Ross)
+      63  - [3] [RAiD core metadata](https://metadata.raid.org/en/v1.6/co
+          re/core.html) (cited by the guide)
+      64 +- [4] [PID Product Manager interview (22 December 2026)](pid-pr
+         +oduct-manager-interview-2026-12-22.md)                         
+      65 +- [5] [ARDC RAiD Service](https://ardc.edu.au/services/ardc-ide
+         +ntifier-services/raid-research-activity-identifier-service/)   
+
+● Update(wiki/raid.md)
+  ⎿  Added 1 line, removed 1 line
+       4  description: A persistent identifier for research activities an
+          d projects, acting as a correctable, evolving metadata record t
+          hat links contributors, organisations, funding and outputs; hel
+          d in MCDS researchProject objects.
+       5  resource: https://www.raid.org/
+       6  tags: [priority-pid, raid, research-activity-identifier, mcds]
+       7 -timestamp: 2026-12-10T18:00:00+11:00                           
+       7 +timestamp: 2026-12-23T12:00:00+11:00                           
+       8  created: 2026-07-23
+       9  aliases: [RAiD, RAiDs, Research Activity Identifier]
+      10  ---
+
+● Update(wiki/ror.md)
+  ⎿  Added 5 lines
+      32 
+      33  Systems should record a ROR as the primary identifier for any o
+          rganisation, and institutions must be able to apply their own R
+          OR to released metadata (source: Guide for MCDS and the Austral
+          ian PID Strategy.md). The ARC requires ROR identifiers for Admi
+          nistering Organisations applying for grants, and NHMRC plans to
+           require them. See [Funder PID Requirements](funder-pid-require
+          ments.md).
+      34 
+      35 +## Advice for vendors                                          
+      36 +                                                               
+      37 +The ARDC Product Manager for Persistent Identifier Services adv
+         +ises that platforms recording institutions or facilities should
+         + consider whether users need a facility to request a ROR throug
+         +h the platform, or only a lookup capacity (source: 2026-12-22 P
+         +ID Product Manager interview.txt). An Australasian best practic
+         +e guide for identifiers for research organisations and faciliti
+         +es is listed in the interview (see [interview summary](pid-prod
+         +uct-manager-interview-2026-12-22.md), citation 8). See [Vendor 
+         +Guidance: Getting Started with PIDs](vendor-guidance-getting-st
+         +arted-with-pids.md).                                           
+      38 +                                                               
+      39  ## Related pages
+      40 
+      41 +- [Vendor Guidance: Getting Started with PIDs](vendor-guidance-
+         +getting-started-with-pids.md)                                  
+      42  - [Persistent Identifier (PID)](persistent-identifier.md)
+      43  - [ORCID](orcid.md)
+      44  - [RAiD](raid.md)
+
+● Update(wiki/ror.md)
+  ⎿  Added 2 lines
+      51  - [1] [Guide for MCDS and the Australian PID Strategy](../raw/G
+          uide%20for%20MCDS%20and%20the%20Australian%20PID%20Strategy.md)
+      52  - [2] [ROR Scope and Criteria for Inclusion](https://ror.org/re
+          gistry/#scope-and-criteria-for-inclusion) (cited by the guide)
+      53  - [3] [ROR data structure](https://ror.readme.io/docs/ror-data-
+          structure) (cited by the guide)
+      54 +- [4] [PID Product Manager interview (22 December 2026)](pid-pr
+         +oduct-manager-interview-2026-12-22.md)                         
+      55 +- [5] [Australasian Best Practices: Identifiers for Research Or
+         +ganisations and Facilities](https://doi.org/10.5281/zenodo.1965
+         +8763) (title as shown on the Zenodo record)                    
+
+● Update(wiki/ror.md)
+  ⎿  Added 1 line, removed 1 line
+       4  description: The global standard for unambiguously identifying
+          research organisations, held in MCDS organisation objects as an
+           organisationUniqueID with type "ROR".
+       5  resource: https://ror.org
+       6  tags: [priority-pid, ror, research-organization-registry, mcds]
+       7 -timestamp: 2026-12-10T18:00:00+11:00                           
+       7 +timestamp: 2026-12-23T12:00:00+11:00                           
+       8  created: 2026-07-23
+       9  aliases: [ROR, RORs, Research Organization Registry, Research O
+          rganisation Registry]
+      10  ---
+
+● Update(wiki/doi.md)
+  ⎿  Added 7 lines
+      40 
+      41  DOI.org governs registration agencies such as DataCite and Cros
+          sref. See [DOI Registration Agencies and Authorities](doi-regis
+          tration-agencies-and-authorities.md).
+      42 
+      43 +## Advice for vendors and ARDC service                         
+      44 +                                                               
+      45 +The ARDC Product Manager for Persistent Identifier Services use
+         +s instruments as the worked example for vendors: ask why and ho
+         +w instruments are identified, which schemas the platform must u
+         +se, and whether the product supports bulk upload, on-the-fly ma
+         +chine-to-machine use or only manual entry (source: 2026-12-22 P
+         +ID Product Manager interview.txt). Best practice guides for ins
+         +trument PIDs (version 2.0, from i4iOz) and for facilities are l
+         +isted in the [interview summary](pid-product-manager-interview-
+         +2026-12-22.md) (citations 7 and 8). See [Vendor Guidance: Getti
+         +ng Started with PIDs](vendor-guidance-getting-started-with-pids
+         +.md).                                                          
+      46 +                                                               
+      47 +ARDC's [DataCite DOI Service](https://ardc.edu.au/services/ardc
+         +-identifier-services/ardc-datacite-doi-service/) offers a manua
+         +l web interface and a machine-to-machine API (source: the servi
+         +ce page, checked 23 December 2026).                            
+      48 +                                                               
+      49  ## Related pages
+      50 
+      51 +- [Vendor Guidance: Getting Started with PIDs](vendor-guidance-
+         +getting-started-with-pids.md)                                  
+      52  - [Persistent Identifier (PID)](persistent-identifier.md)
+      53  - [Australian National PID Strategy 2024](australian-national-p
+          id-strategy-2024.md)
+      54  - [ORCID](orcid.md)
+
+● Update(wiki/doi.md)
+  ⎿  Added 3 lines
+      63  - [2] [Australian National Persistent Identifier (PID) Strategy
+           2024](https://doi.org/10.5281/zenodo.10656276) (DOI cited as a
+          n example only)
+      64  - [3] [DataCite metadata schema properties](https://datacite-me
+          tadata-schema.readthedocs.io/en/4.6/properties/) (cited by the
+          guide)
+      65  - [4] [Crossref required and recommended elements](https://www.
+          crossref.org/documentation/schema-library/required-recommended-
+          elements/) (cited by the guide)
+      66 +- [5] [PID Product Manager interview (22 December 2026)](pid-pr
+         +oduct-manager-interview-2026-12-22.md)                         
+      67 +- [6] [ARDC DataCite DOI Service](https://ardc.edu.au/services/
+         +ardc-identifier-services/ardc-datacite-doi-service/)           
+      68 +- [7] [Best Practices: PIDs for Instruments (Version 2.0)](http
+         +s://doi.org/10.5281/zenodo.19843233)                           
+
+● Update(wiki/doi.md)
+  ⎿  Added 1 line, removed 1 line
+       4  description: The global standard for identifying and citing res
+          earch assets, used in MCDS for outputs, awards and resources (i
+          nstruments and services), wrapped in a researchIdentifier objec
+          t.
+       5  resource: https://www.doi.org
+       6  tags: [priority-pid, doi, digital-object-identifier, datacite,
+          crossref, mcds]
+       7 -timestamp: 2026-12-10T18:00:00+11:00                           
+       7 +timestamp: 2026-12-23T12:00:00+11:00                           
+       8  created: 2026-07-23
+       9  aliases: [DOI, DOIs, Digital Object Identifier]
+      10  ---
+● Update(wiki/igsn.md)
+  ⎿  Added 4 lines
+      19  - The guide gives no MCDS encoding rules for IGSN, and no MCDS
+          object maps to it (source: Guide for MCDS and the Australian PI
+          D Strategy.md).
+      20  - IGSN is a separate identifier from a [DOI](doi.md), but it le
+          verages the DataCite infrastructure. The guide's appendix links
+           IGSN metadata recommendations that map onto DataCite DOIs, and
+           gives an example IGSN `https://doi.org/10.60510/icdp5054ehw100
+          1`, also written `igsn:10.60510/icdp5054ehw1001` (source: same)
+          . See [DOI Registration Agencies and Authorities](doi-registrat
+          ion-agencies-and-authorities.md).
+      21 
+      22 +## ARDC service                                                
+      23 +                                                               
+      24 +ARDC runs an [IGSN Service](https://ardc.edu.au/services/ardc-i
+         +dentifier-services/international-generic-sample-number-service/
+         +) that mints IGSNs for physical samples at no cost to Australia
+         +n researchers and institutions. Users must first register for t
+         +he ARDC DataCite DOI Service (source: the service page, checked
+         + 23 December 2026; listed in [PID Product Manager interview](pi
+         +d-product-manager-interview-2026-12-22.md)).                   
+      25 +                                                               
+      26  ## Related pages
+      27 
+      28  - [Persistent Identifier (PID)](persistent-identifier.md)
+
+● Update(wiki/igsn.md)
+  ⎿  Added 1 line
+      35 
+      36  - [1] [Guide for MCDS and the Australian PID Strategy](../raw/G
+          uide%20for%20MCDS%20and%20the%20Australian%20PID%20Strategy.md)
+      37  - [2] [IGSN metadata recommendations (DataCite)](https://suppor
+          t.datacite.org/docs/igsn-id-metadata-recommendations) (cited by
+           the guide)
+      38 +- [3] [ARDC IGSN Service](https://ardc.edu.au/services/ardc-ide
+         +ntifier-services/international-generic-sample-number-service/) 
+
+● Update(wiki/igsn.md)
+  ⎿  Added 1 line, removed 1 line
+       4  description: An international standard for identifying physical
+           research samples; one of the five Australian priority PIDs but
+           not yet referenced in the MCDS standard.
+       5  resource: https://ev.igsn.org/
+       6  tags: [priority-pid, igsn, international-generic-sample-number,
+           mcds]
+       7 -timestamp: 2026-12-10T18:00:00+11:00                           
+       7 +timestamp: 2026-12-23T12:00:00+11:00                           
+       8  created: 2026-07-23
+       9  aliases: [IGSN, IGSNs, International Generic Sample Number]
+      10  ---
+
+● Update(wiki/ardc.md)
+  ⎿  Added 12 lines
+      22 
+      23  The ARDC led the coordinated, comprehensive and collaborative p
+          rocess behind the [Australian National PID Strategy 2024](austr
+          alian-national-pid-strategy-2024.md), informed by national work
+          shops, working groups, webinars and an open call for submission
+          s, guided by a National PID Strategy Taskforce of senior sector
+           stakeholders. The Strategy was released as a draft in July 202
+          3 and finalised in February 2024 (source: australian-national-p
+          id-strategy-2024.pdf). ARDC staff named on the Strategy's Taskf
+          orce include Dr Shawn Ross (Product Manager, [RAiD](raid.md)),
+          Dr Adrian Burton (Deputy CEO), Natasha Simons (Director, Nation
+          al Coordination) and Matthias Liffers (Executive Officer to the
+           Taskforce) (source: australian-national-pid-strategy-2024.pdf)
+          .
+      24 
+      25 +## Identifier services and PID product management              
+      26 +                                                               
+      27 +ARDC offers identifier services for [DOIs](doi.md) (through its
+         + DataCite membership), [IGSNs](igsn.md) and [RAiDs](raid.md) (s
+         +ource: ARDC service pages, checked 23 December 2026):          
+      28 +                                                               
+      29 +- [ARDC DataCite DOI Service](https://ardc.edu.au/services/ardc
+         +-identifier-services/ardc-datacite-doi-service/)               
+      30 +- [ARDC IGSN Service](https://ardc.edu.au/services/ardc-identif
+         +ier-services/international-generic-sample-number-service/)     
+      31 +- [ARDC RAiD Service](https://ardc.edu.au/services/ardc-identif
+         +ier-services/raid-research-activity-identifier-service/)       
+      32 +                                                               
+      33 +Siobhann McCafferty is ARDC Product Manager for Persistent Iden
+         +tifier Services (title as supplied by Lyle Winton). Her intervi
+         +ew advice for vendors is recorded in [PID Product Manager inter
+         +view (22 December 2026)](pid-product-manager-interview-2026-12-
+         +22.md) and [Vendor Guidance: Getting Started with PIDs](vendor-
+         +guidance-getting-started-with-pids.md).                        
+      34 +                                                               
+      35  ## Related pages
+      36 
+      37 +- [PID Product Manager interview (22 December 2026)](pid-produc
+         +t-manager-interview-2026-12-22.md)                             
+      38 +- [Vendor Guidance: Getting Started with PIDs](vendor-guidance-
+         +getting-started-with-pids.md)                                  
+      39  - [Australian National PID Strategy 2024](australian-national-p
+          id-strategy-2024.md)
+      40  - [Persistent Identifier (PID)](persistent-identifier.md)
+      41  - [RAiD](raid.md)
+
+● Update(wiki/ardc.md)
+  ⎿  Added 1 line
+      47 
+      48  - [1] [Australian National Persistent Identifier (PID) Strategy
+           2024](https://doi.org/10.5281/zenodo.10656276)
+      49  - [2] [ardc.edu.au](https://ardc.edu.au)
+      50 +- [3] [PID Product Manager interview (22 December 2026)](pid-pr
+         +oduct-manager-interview-2026-12-22.md)                         
+
+● Update(wiki/ardc.md)
+  ⎿  Added 1 line, removed 1 line
+       4  description: Australia's national research data infrastructure
+          organisation, enabled by NCRIS, which led development of the Au
+          stralian National PID Strategy 2024.
+       5  resource: https://ardc.edu.au
+       6  tags: [organisation, research-infrastructure, ncris, ardc]
+       7 -timestamp: 2026-12-10T18:00:00+11:00                           
+       7 +timestamp: 2026-12-23T12:00:00+11:00                           
+       8  created: 2026-07-23
+       9  aliases: [ARDC, Australian Research Data Commons]
+      10  ---
+
+● Update(wiki/persistent-identifier.md)
+  ⎿  Added 5 lines
+      36  - [MCDS Rich Linking](mcds-rich-linking.md)
+      37  - [PID Information System Implementation](pid-information-syste
+          m-implementation.md)
+      38  - [Funder PID Requirements](funder-pid-requirements.md)
+      39 +- [Vendor Guidance: Getting Started with PIDs](vendor-guidance-
+         +getting-started-with-pids.md)                                  
+      40 +- [PID System Integration and Maturity](pid-system-integration-
+         +and-maturity.md)                                               
+      41 +- [PIDs Beyond the Five Priorities](pids-beyond-the-five-priori
+         +ties.md)                                                       
+      42 +- [PID Community Forums and Working Groups](pid-community-forum
+         +s-and-working-groups.md)                                       
+      43 +- [PID Product Manager interview (22 December 2026)](pid-produc
+         +t-manager-interview-2026-12-22.md)                             
+      44 
+      45  ## Citations
+      46 
+
+● Update(wiki/persistent-identifier.md)
+  ⎿  Added 1 line, removed 1 line
+      3  title: Persistent Identifier (PID)
+      4  description: A unique, machine-readable, interoperable identifie
+         r that uniquely and durably identifies a research entity, such a
+         s a person, organisation, output, project, sample or instrument.
+      5  tags: [pid, persistent-identifier, research-infrastructure, fair
+         , metadata]
+      6 -timestamp: 2026-12-10T18:00:00+11:00                            
+      6 +timestamp: 2026-12-23T12:00:00+11:00                            
+      7  created: 2026-07-23
+      8  aliases: [PID, PIDs, Persistent Identifier, Persistent Identifie
+         rs]
+      9  ---
+
+● Update(wiki/pid-information-system-implementation.md)
+  ⎿  Added 2 lines
+      65  - [MCDS Object-to-PID Mapping](mcds-pid-object-mapping.md)
+      66  - [Funder PID Requirements](funder-pid-requirements.md)
+      67  - [Persistent Identifier (PID)](persistent-identifier.md)
+      68 +- [PID System Integration and Maturity](pid-system-integration-
+         +and-maturity.md)                                               
+      69 +- [Vendor Guidance: Getting Started with PIDs](vendor-guidance-
+         +getting-started-with-pids.md)                                  
+      70 
+      71  ## Citations
+      72 
+
+● Update(wiki/pid-information-system-implementation.md)
+  ⎿  Added 1 line, removed 1 line
+      3  title: PID Information System Implementation
+      4  description: Advice from the MCDS guide for institutional inform
+         ation systems on sourcing, capturing, minting and maintaining PI
+         Ds, including the three source-of-truth scenarios.
+      5  tags: [pid, implementation, information-systems, orcid, raid, do
+         i, ror, institutions]
+      6 -timestamp: 2026-12-10T18:00:00+11:00                            
+      6 +timestamp: 2026-12-23T12:00:00+11:00                            
+      7  created: 2026-12-10T18:00:00+11:00
+      8  aliases: [PID implementation advice, PIDs Implementation Guide f
+         or Institutions]
+      9  ---
+
+● Update(wiki/national-pid-strategy-roadmap.md)
+  ⎿  Added 11 lines
+      19 
+      20  Unlike the Strategy itself, the Roadmap is not a static, one-of
+          f publication — it is an ongoing, iterative, collaborative and
+          stakeholder-driven process of national action planning and tool
+           development (clarification provided directly by the user durin
+          g this ingest, 2026-07-23; not independently verified against a
+           separate ARDC-published source). Because it is a process rathe
+          r than a fixed artefact, it has not been separately ingested as
+           a `raw/` source document.
+      21 
+      22 +## National PID resources listed in the 2026 interview         
+      23 +                                                               
+      24 +The reference list at the end of the [PID Product Manager inter
+         +view](pid-product-manager-interview-2026-12-22.md) names these 
+         +national resources, which this wiki has not yet ingested (the i
+         +nterview does not say how each relates to the Roadmap, so no re
+         +lationship is claimed here):                                   
+      25 +                                                               
+      26 +- *Australian National PID Action Plan 2026* (label from the in
+         +terview; the link resolves to the Strategy's Zenodo record, who
+         +se versions share the DOIs 10.5281/zenodo.10656275 and 10.5281/
+         +zenodo.10656276, as confirmed by Lyle Winton).                 
+      27 +- [ARDC Persistent Identifiers Policy](https://ardc.edu.au/reso
+         +urce/ardc-persistent-identifiers-policy/).                     
+      28 +- *The Australian National PID Benchmarking Toolkit* (link not 
+         +verified; the page returned an access error).                  
+      29 +- [PID Value Proposition Resource for Institutions](http://doi.
+         +org/10.5281/zenodo.18383259), [PIDs Implementation Guide for In
+         +stitutions](https://zenodo.org/records/18383351) and [PIDs Capa
+         +bility & Maturity Model for Institutions](https://doi.org/10.52
+         +81/zenodo.18383425).                                           
+      30 +                                                               
+      31  ## Related pages
+      32 
+      33 +- [PID Product Manager interview (22 December 2026)](pid-produc
+         +t-manager-interview-2026-12-22.md)                             
+      34 +- [PID Community Forums and Working Groups](pid-community-forum
+         +s-and-working-groups.md)                                       
+      35  - [Australian National PID Strategy 2024](australian-national-p
+          id-strategy-2024.md)
+      36  - [ARDC](ardc.md)
+      37  - [Persistent Identifier (PID)](persistent-identifier.md)
+
+● Update(wiki/national-pid-strategy-roadmap.md)
+  ⎿  Added 1 line, removed 1 line
+      3  title: National PID Strategy Roadmap
+      4  description: An ongoing, iterative, collaborative and stakeholde
+         r-driven process of national action planning and tool developmen
+         t that operationalises the Australian National PID Strategy 2024
+         .
+      5  tags: [roadmap, pid-strategy, national-action-plan, ardc]
+      6 -timestamp: 2026-12-10T18:00:00+11:00                            
+      6 +timestamp: 2026-12-23T12:00:00+11:00                            
+      7  created: 2026-07-23
+      8  aliases: [PID Roadmap, National PID Strategy Roadmap, the Roadma
+         p]
+      9  ---
+
+❯ but The Australian National PID Benchmarking Toolkit link should be           
+  https://doi.org/10.6084/m9.figshare.29281667                                  
+
+● Update(wiki/pid-product-manager-interview-2026-12-22.md)
+  ⎿  Added 1 line, removed 1 line
+      46 
+      47  - [1] [Australian National PID Action Plan 2026](https://doi.or
+          g/10.5281/zenodo.10656275) (label from the interview; the link
+          resolves to the Zenodo record titled "Australian national Persi
+          stent Identifier (PID) strategy 2024", published 29 February 20
+          24, which is the same document as the Strategy ingested in this
+           wiki, as versions of one Zenodo record; see [Australian Nation
+          al PID Strategy 2024](australian-national-pid-strategy-2024.md)
+          )
+      48  - [2] [ARDC Persistent Identifiers Policy](https://ardc.edu.au/
+          resource/ardc-persistent-identifiers-policy/) (interview label:
+           "Australian Persistent Identifier Policy"; page last updated 2
+          5 May 2026)
+      49 -- [3] [The Australian National PID Benchmarking Toolkit](http:/
+         -/doi.org/10.6084/m9.figshare.29281667) (not verified: the page 
+         -returned HTTP 403 when checked; the redirect address suggests a
+         - "Consultation Draft June 2025")                               
+      49 +- [3] [The Australian National PID Benchmarking Toolkit](https:
+         +//doi.org/10.6084/m9.figshare.29281667) (link corrected to http
+         +s by Lyle Winton; not verified: the original http link returned
+         + HTTP 403 when checked, and the redirect address suggests a "Co
+         +nsultation Draft June 2025")                                   
+      50  - [4] [PID Value Proposition Resource for Institutions](http://
+          doi.org/10.5281/zenodo.18383259) (Zenodo technical note, publis
+          hed 23 February 2026)
+      51  - [5] [PIDs Implementation Guide for Institutions](https://zeno
+          do.org/records/18383351) (Zenodo technical note, published 23 F
+          ebruary 2026)
+      52  - [6] [PIDs Capability & Maturity Model for Institutions](https
+          ://doi.org/10.5281/zenodo.18383425) (Zenodo technical note, pub
+          lished 23 February 2026)
+
+● Update(wiki/national-pid-strategy-roadmap.md)
+  ⎿  Added 1 line, removed 1 line
+      25 
+      26  - *Australian National PID Action Plan 2026* (label from the in
+          terview; the link resolves to the Strategy's Zenodo record, who
+          se versions share the DOIs 10.5281/zenodo.10656275 and 10.5281/
+          zenodo.10656276, as confirmed by Lyle Winton).
+      27  - [ARDC Persistent Identifiers Policy](https://ardc.edu.au/reso
+          urce/ardc-persistent-identifiers-policy/).
+      28 -- *The Australian National PID Benchmarking Toolkit* (link not 
+         -verified; the page returned an access error).                  
+      28 +- [The Australian National PID Benchmarking Toolkit](https://do
+         +i.org/10.6084/m9.figshare.29281667) (not verified; the original
+         + http link returned an access error when checked).             
+      29  - [PID Value Proposition Resource for Institutions](http://doi.
+          org/10.5281/zenodo.18383259), [PIDs Implementation Guide for In
+          stitutions](https://zenodo.org/records/18383351) and [PIDs Capa
+          bility & Maturity Model for Institutions](https://doi.org/10.52
+          81/zenodo.18383425).
+      30 
+      31  ## Related pages
+
+● Update(wiki/pid-community-forums-and-working-groups.md)
+  ⎿  Added 1 line, removed 1 line
+      41  ## Citations
+      42 
+      43  - [1] [2026-12-22 PID Product Manager interview.txt](../raw/202
+          6-12-22%20PID%20Product%20Manager%20interview.txt)
+      44 +- [2] [Best Practices: PIDs for Instruments (Version 2.0)](http
+         +s://doi.org/10.5281/zenodo.19843233) (developed by the Identifi
+         +ers for Instruments in Australasia Community of Practice, as sh
+         +own on the Zenodo record)                                      
+      45  - [3] [i4iOz community site](https://sites.google.com/ardc.edu.
+          au/i4ioz) (link supplied by Lyle Winton)
+      46  - [4] [Australian ORCID Consortium (AAF)](https://aaf.edu.au/se
+          rvices/australian-orcid-consortium/) (link supplied by Lyle Win
+          ton)
+      46 -- [2] [Best Practices: PIDs for Instruments (Version 2.0)](http
+         -s://doi.org/10.5281/zenodo.19843233) (developed by the Identifi
+         -ers for Instruments in Australasia Community of Practice, as sh
+         -own on the Zenodo record)                                      
+
+● Write(wiki/index.md)
+  ⎿  Added 5 lines
+      17  * [PID Information System Implementation](pid-information-syste
+          m-implementation.md) - Advice from the MCDS guide for instituti
+          onal information systems on sourcing, capturing, minting and ma
+          intaining PIDs, including the three source-of-truth scenarios.
+      18  * [Funder PID Requirements](funder-pid-requirements.md) - ARC a
+          nd NHMRC/MRFF requirements and plans for ORCID, ROR, DOI and RA
+          iD, as quoted in the MCDS guide, grouped by PID.
+      19  * [DOI Registration Agencies and Authorities](doi-registration-
+          agencies-and-authorities.md) - How DOI.org, DataCite and Crossr
+          ef relate, what minting and custody mean, and how ORCID and ROR
+           operate as independent registries, from the MCDS guide appendi
+          x.
+      20 +* [PID Product Manager interview (22 December 2026)](pid-produc
+         +t-manager-interview-2026-12-22.md) - An interview with Siobhann
+         + McCafferty, ARDC Product Manager for Persistent Identifier Ser
+         +vices, giving advice to vendor developers on getting started wi
+         +th the Australian priority PIDs, plus community forums and refe
+         +rence documents.                                               
+      21 +* [Vendor Guidance: Getting Started with PIDs](vendor-guidance-
+         +getting-started-with-pids.md) - Advice from the ARDC Product Ma
+         +nager for Persistent Identifier Services on how a vendor develo
+         +per should begin supporting the five Australian priority PIDs i
+         +n a product.                                                   
+      22 +* [PID Community Forums and Working Groups](pid-community-forum
+         +s-and-working-groups.md) - International and Australian communi
+         +ties, working groups and interest groups that support people im
+         +plementing PIDs, as named by the ARDC Product Manager for Persi
+         +stent Identifier Services.                                     
+      23 +* [PIDs Beyond the Five Priorities](pids-beyond-the-five-priori
+         +ties.md) - Why identifiers such as RRIDs and ARKs sit outside t
+         +he Australian priority list, how Canada's approach differs, and
+         + why vendors should still build capacity for them.             
+      24 +* [PID System Integration and Maturity](pid-system-integration-
+         +and-maturity.md) - Advice that PIDs should flow between institu
+         +tional and facility systems, that grants and funding are the ha
+         +rdest connection, and that the most mature stage links everythi
+         +ng through a project-level identifier.                         
+
+● Update(wiki/log.md)
+  ⎿  Added 17 lines
+       1 +## 2026-12-23                                                  
+       2 +                                                               
+       3 +* **ingest** | [pid-product-manager-interview-2026-12-22.md](pi
+         +d-product-manager-interview-2026-12-22.md) | PID Product Manage
+         +r interview (22 December 2026)                                 
+       4 +* **create** | [vendor-guidance-getting-started-with-pids.md](v
+         +endor-guidance-getting-started-with-pids.md) | Vendor Guidance:
+         + Getting Started with PIDs                                     
+       5 +* **create** | [pid-community-forums-and-working-groups.md](pid
+         +-community-forums-and-working-groups.md) | PID Community Forums
+         + and Working Groups                                            
+       6 +* **create** | [pids-beyond-the-five-priorities.md](pids-beyond
+         +-the-five-priorities.md) | PIDs Beyond the Five Priorities     
+       7 +* **create** | [pid-system-integration-and-maturity.md](pid-sys
+         +tem-integration-and-maturity.md) | PID System Integration and M
+         +aturity                                                        
+       8 +* **update** | [orcid.md](orcid.md) | ORCID                    
+       9 +* **update** | [raid.md](raid.md) | RAiD (Research Activity Ide
+         +ntifier)                                                       
+      10 +* **update** | [ror.md](ror.md) | ROR (Research Organization Re
+         +gistry)                                                        
+      11 +* **update** | [doi.md](doi.md) | DOI (Digital Object Identifie
+         +r)                                                             
+      12 +* **update** | [igsn.md](igsn.md) | IGSN (International Generic
+         + Sample Number)                                                
+      13 +* **update** | [ardc.md](ardc.md) | Australian Research Data Co
+         +mmons (ARDC)                                                   
+      14 +* **update** | [persistent-identifier.md](persistent-identifier
+         +.md) | Persistent Identifier (PID)                             
+      15 +* **update** | [pid-information-system-implementation.md](pid-i
+         +nformation-system-implementation.md) | PID Information System I
+         +mplementation                                                  
+      16 +* **update** | [national-pid-strategy-roadmap.md](national-pid-
+         +strategy-roadmap.md) | National PID Strategy Roadmap           
+      17 +                                                               
+      18  ## 2026-12-10
+      19 
+      20  * **ingest** | [guide-for-mcds-and-the-australian-pid-strategy.
+          md](guide-for-mcds-and-the-australian-pid-strategy.md) | Guide
+          for MCDS and the Australian PID Strategy
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The interview is ingested. The wiki now has five new pages and nine updated
+  ones, plus the index and log. I haven't committed anything.
+
+  - Summary page: pid-product-manager-interview-2026-12-22.md holds the
+    interview in full, attributed to Siobhann McCafferty, ARDC Product Manager
+    for Persistent Identifier Services.
+  - Concept pages: vendor-guidance-getting-started-with-pids.md,
+    pid-community-forums-and-working-groups.md,
+    pids-beyond-the-five-priorities.md and
+    pid-system-integration-and-maturity.md. I added your i4iOz, AAF ORCID
+    Consortium and Canadian strategy links, and corrected the example systems so
+    the library connects to research management and outputs, not to ethics.
+  - Updated pages: orcid.md, raid.md, ror.md, doi.md, igsn.md, ardc.md,
+    persistent-identifier.md, pid-information-system-implementation.md and
+    national-pid-strategy-roadmap.md.
+  - Checks: the new pages have no em dashes, and every relative link in the wiki
+    resolves.
+
+  Things to clarify or check
+  1. Link labels: The "Australian National PID Action Plan 2026" link resolves
+     to the 2024 Strategy record on Zenodo. I recorded it as a version of the
+     Strategy, as you said. The "Instruments and Facilities" best practice link
+     is titled "Research Organisations and Facilities" on Zenodo. I kept your
+     label in the citation and noted the actual title.
+  2. Benchmarking Toolkit: The figshare page returned an access error when I
+     checked. I used your https link but have not verified it, and it is marked
+     as unverified.
+  3. Unchecked links: The i4iOz, AAF and Canadian strategy links you gave me
+     were not fetched, so the Canadian approach on the pages rests on the
+     interview alone. The Zenodo date for the Instruments best practice
+     (published 8 April, created 28 April 2026) is inconsistent.
+  4. Unclear wording: In line 26 "like a plain packaging" is unclear, probably a
+     baseline profile alongside discipline-specific ones. The pages flag that
+     point as needing confirmation.
+  5. Opinions: "Funding is a good lever" and "don't use RAiD until your systems
+     are lined up" are labelled as the interviewee's advice.
+  6. Ingested elsewhere: The Capability & Maturity Model and Implementation
+     Guide are listed in the wiki but not summarised, because the interview did
+     not discuss their contents.
+  7. Stray file: raw/.2026-12-22 PID Product Manager interview.txt.swp is a vim
+     swap file, so the transcript may still be open in an editor. I left it
+     alone. You may want to close the editor and delete it.
+
+  Please run /export now to save this conversation to conversations/ with a
+  date-time filename. I can't run it myself.
+
+✻ Cogitated for 2m 59s · done 11:38 AM

@@ -4,7 +4,7 @@ title: ROR (Research Organization Registry)
 description: The global standard for unambiguously identifying research organisations, held in MCDS organisation objects as an organisationUniqueID with type "ROR".
 resource: https://ror.org
 tags: [priority-pid, ror, research-organization-registry, mcds]
-timestamp: 2026-12-10T18:00:00+11:00
+timestamp: 2026-12-23T12:00:00+11:00
 created: 2026-07-23
 aliases: [ROR, RORs, Research Organization Registry, Research Organisation Registry]
 ---
@@ -32,8 +32,13 @@ RORs track organisations over time regardless of name changes, parent and subsid
 
 Systems should record a ROR as the primary identifier for any organisation, and institutions must be able to apply their own ROR to released metadata (source: Guide for MCDS and the Australian PID Strategy.md). The ARC requires ROR identifiers for Administering Organisations applying for grants, and NHMRC plans to require them. See [Funder PID Requirements](funder-pid-requirements.md).
 
+## Advice for vendors
+
+The ARDC Product Manager for Persistent Identifier Services advises that platforms recording institutions or facilities should consider whether users need a facility to request a ROR through the platform, or only a lookup capacity (source: 2026-12-22 PID Product Manager interview.txt). An Australasian best practice guide for identifiers for research organisations and facilities is listed in the interview (see [interview summary](pid-product-manager-interview-2026-12-22.md), citation 8). See [Vendor Guidance: Getting Started with PIDs](vendor-guidance-getting-started-with-pids.md).
+
 ## Related pages
 
+- [Vendor Guidance: Getting Started with PIDs](vendor-guidance-getting-started-with-pids.md)
 - [Persistent Identifier (PID)](persistent-identifier.md)
 - [ORCID](orcid.md)
 - [RAiD](raid.md)
@@ -46,3 +51,5 @@ Systems should record a ROR as the primary identifier for any organisation, and 
 - [1] [Guide for MCDS and the Australian PID Strategy](../raw/Guide%20for%20MCDS%20and%20the%20Australian%20PID%20Strategy.md)
 - [2] [ROR Scope and Criteria for Inclusion](https://ror.org/registry/#scope-and-criteria-for-inclusion) (cited by the guide)
 - [3] [ROR data structure](https://ror.readme.io/docs/ror-data-structure) (cited by the guide)
+- [4] [PID Product Manager interview (22 December 2026)](pid-product-manager-interview-2026-12-22.md)
+- [5] [Australasian Best Practices: Identifiers for Research Organisations and Facilities](https://doi.org/10.5281/zenodo.19658763) (title as shown on the Zenodo record)
